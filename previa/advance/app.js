@@ -108,25 +108,12 @@ $$('[data-busca]').forEach(bx => {
 /* por treinamento ou por setor */
 const ex = $('[data-exp]');
 if (ex) {
-  const tb = $$('[role=tab]', ex), pn = $$('[role=tabpanel]', ex), ft = $('.foto', ex);
-  const foto = k => {
-    const n = $(`picture[data-k="${k}"]`, ft), a = $('picture.on', ft);
-    if (!n || n === a) return;
-    $$('.ant', ft).forEach(x => x.classList.remove('ant'));
-    if (a) { a.classList.remove('on'); a.classList.add('ant'); }
-    $('img', n).loading = 'eager';
-    void n.offsetWidth;
-    n.classList.add('on');
-  };
-  const aba = i => {
-    tb.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; pn[k].hidden = k !== i; });
-    foto($('a', pn[i]).dataset.k);
-  };
+  const tb = $$('[role=tab]', ex), pn = $$('[role=tabpanel]', ex);
+  const aba = i => anda(() => tb.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; pn[k].hidden = k !== i; }));
   tb.forEach((t, i) => {
     t.onclick = () => aba(i);
-    t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const j = (i + 1) % 2; aba(j); tb[j].focus(); } };
+    t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const j = (i + d + tb.length) % tb.length; aba(j); tb[j].focus(); } };
   });
-  $$('a[data-k]', ex).forEach(a => ['mouseenter', 'focus'].forEach(n => a.addEventListener(n, () => foto(a.dataset.k))));
 }
 
 /* catálogo com filtro */
