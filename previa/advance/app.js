@@ -73,6 +73,7 @@ const acha = (l, q) => {
     return t.every(w => /^nr\d+$/.test(w) ? nrs.includes(w.slice(2)) : /^\d+$/.test(w) ? nrs.includes(String(+w)) : c.k.includes(w));
   });
 };
+if ($('[data-busca]')) addEventListener('load', () => setTimeout(dados, 300)); // lista pronta antes de digitar
 $$('[data-busca]').forEach(bx => {
   const i = $('input', bx), r = $('.res', bx);
   let at = -1;
