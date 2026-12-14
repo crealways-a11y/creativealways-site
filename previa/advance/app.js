@@ -161,43 +161,6 @@ $$('.acc details').forEach(d => {
 });
 $$('.acc details[open] .mapa').forEach(m => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { mapa(m); o.disconnect(); } }, { rootMargin: '200px' }).observe(m));
 
-/* agenda: lê uma planilha simples (CSV) que a equipe atualiza */
-const ag = $('[data-agenda]');
-if (ag) {
-  const li = $('.ag', ag), vz = $('.vaz', ag), bs = $$('.fil button', ag), cc = $('#so-curso');
-  let T = [], cs = [], un = '', cu = new URLSearchParams(location.search).get('curso') || '';
-  const lin = s => {
-    const o = []; let v = '', a = 0;
-    for (const c of s) { if (c === '"') a = !a; else if (c === ',' && !a) { o.push(v); v = ''; } else v += c; }
-    o.push(v);
-    return o.map(x => x.trim());
-  };
-  const nome = s => { const c = cs.find(x => x.s === s); return !c ? s : !c.c ? c.n : c.c + (/\d/.test(c.c) ? ' ' : ': ') + c.n; };
-  const pinta = () => {
-    const l = T.filter(t => (!un || t.unidade === un) && (!cu || t.treinamento === cu));
-    li.innerHTML = '';
-    l.forEach(t => {
-      const d = new Date(t.data + 'T12:00'), a = el('a'), tm = el('time'), i = el('li');
-      a.href = R + 'agendamento/?curso=' + t.treinamento + '&unidade=' + t.unidade;
-      tm.dateTime = t.data + 'T' + t.hora;
-      tm.textContent = d.getDate() + ' ' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][d.getMonth()];
-      tm.append(el('small', ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][d.getDay()] + ', ' + t.hora.replace(/^0/, '').replace(':00', 'h').replace(':', 'h')));
-      a.append(tm, el('strong', nome(t.treinamento)), el('span', C.un[t.unidade] || t.unidade), el('span', t.modalidade));
-      i.append(a); li.append(i);
-    });
-    li.hidden = !l.length; vz.hidden = !!l.length; cc.hidden = !cu;
-    if (cu) $('b', cc).textContent = nome(cu);
-  };
-  bs.forEach(b => b.onclick = () => { un = b.dataset.u; bs.forEach(x => x.setAttribute('aria-pressed', x === b)); anda(pinta); });
-  $('button', cc).onclick = () => { cu = ''; history.replaceState(null, '', location.pathname); anda(pinta); };
-  Promise.all([fetch(C.agenda || R + 'agenda.csv').then(r => r.ok ? r.text() : Promise.reject()), dados()]).then(([t, c]) => {
-    cs = c;
-    const [h, ...ls] = t.trim().split(/\r?\n/).map(lin), hj = new Date().toLocaleDateString('sv');
-    T = ls.map(l => Object.fromEntries(h.map((k, i) => [k, l[i] || '']))).filter(t => t.data >= hj).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
-    pinta();
-  }).catch(() => { li.hidden = true; vz.hidden = false; });
-}
-
 /* formulários */
 $$('input[type=tel]').forEach(i => i.addEventListener('input', () => {
   const v = i.value.replace(/\D/g, '').slice(0, 11);
