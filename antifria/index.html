@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>antifrIA, proteção contra golpes para empresas</title>
-<meta name="description" content="Confere o boleto e o Pix antes de pagar e avisa quando algo não bate com o cadastro do fornecedor. Teste a demonstração.">
+<title>antifrIA, segurança digital para a pequena empresa</title>
+<meta name="description" content="Blindagem das contas, vigia do site, conferência de boleto e Pix, treinamento da equipe e socorro em caso de invasão. Teste a demonstração.">
 <meta name="theme-color" content="#0c2a2c">
 <link rel="canonical" href="https://creativealways.com.br/antifria/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://creativealways.com.br/antifria/"><meta property="og:title" content="antifrIA | Confere antes de pagar"><meta property="og:description" content="Confere o boleto e o Pix antes de pagar e avisa quando algo não bate com o cadastro do fornecedor. Teste a demonstração.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://creativealways.com.br/antifria/"><meta property="og:title" content="antifrIA | Segurança digital para a pequena empresa"><meta property="og:description" content="Blindagem das contas, vigia do site, conferência de boleto e Pix, treinamento da equipe e socorro em caso de invasão. Teste a demonstração.">
 <meta property="og:image" content="https://creativealways.com.br/antifria/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%230c2a2c'/%3E%3Ccircle cx='100' cy='100' r='62' fill='none' stroke='%23F3F0EA' stroke-width='16' stroke-linecap='round' stroke-dasharray='322.46 67.09'/%3E%3Ccircle cx='153.1' cy='68.1' r='12' fill='%23E3A23F'/%3E%3C/svg%3E">
 <style>
@@ -108,6 +108,42 @@ footer{padding:14px 28px;font-size:13px;color:var(--fraco);display:flex;justify-
 footer{align-items:center}footer a{color:inherit}
 @media(max-width:800px){.quero{font-size:13px;padding:11px 13px}.marca span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+/* pacote de proteção */
+#sub{display:flex;gap:4px 22px;flex-wrap:wrap;max-width:1440px;width:100%;margin:0 auto;padding:16px 28px 0}
+#sub:empty{display:none}#sub button{padding:6px 2px 8px;color:var(--fraco);border-bottom:3px solid transparent}#sub button:hover{color:var(--txt)}#sub button[aria-current=page]{color:var(--txt);font-weight:700;border-color:var(--ouro)}
+.quadro{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:44px;align-items:start;margin-bottom:30px}
+.boletim{padding-bottom:10px}.boletim .cab strong{font-size:18px}
+.notao{position:relative;display:flex;align-items:baseline;gap:10px;padding:14px 0 12px;border-bottom:1px solid #7e8a84}.notao>b{font:700 92px/1 Sora,Arial;letter-spacing:-.04em}.notao>span{font-size:16px;color:#4c5b59}.notao .carimbo{right:4px;bottom:26px}
+.linhan{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;gap:6px 12px;padding:12px 2px;border-bottom:1px solid #b9c0b6}.linhan:last-child{border:0}.linhan:hover{background:#e5e4d3}.linhan:focus-visible{outline-color:#8d5a05}
+.linhan span{font-size:13.5px;color:#4c5b59}.linhan span b{display:block;font-size:15.5px;color:var(--tinta)}.linhan i{font:700 16px Arial;font-variant-numeric:tabular-nums}
+.linhan meter{grid-column:1/-1;width:100%;height:9px;-webkit-appearance:none;appearance:none;background:#cfd2c4;border:0}.linhan meter::-webkit-meter-inner-element{display:block;height:9px}.linhan meter::-webkit-meter-bar{height:9px;background:#cfd2c4;border:0;border-radius:0}.linhan meter::-webkit-meter-optimum-value{background:#1b2a2b;border-radius:0}.linhan meter::-moz-meter-bar{background:#1b2a2b}
+.tarefas li{padding-right:110px}.tarefas .leve{position:absolute;right:0;top:4px;color:var(--ouro)}
+.itens .info::before{content:"i";background:var(--fraco)}.itens .leve{display:block;padding:4px 0 0}
+.grupo{margin-bottom:34px}.grupo h3{font-size:18px;margin-bottom:10px}.grupo .soma h3{margin:0}.grupo small,.aulas small{color:var(--fraco);font-size:13px}.grupo .acoes{align-items:center}
+.item{border-top:1px solid var(--linha)}.item:last-child{border-bottom:1px solid var(--linha)}
+.item summary{display:flex;gap:14px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}.item summary::-webkit-details-marker{display:none}.item summary b{flex:1}.item summary:hover b{text-decoration:underline;text-underline-offset:4px}
+.item summary::before{content:"";width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #6e9a96;font:700 13px/22px Arial;text-align:center;color:#0c2a2c;flex:none}
+.item.s-feito summary::before{content:"✓";background:var(--ok);box-shadow:none}.item.s-revisar summary::before{content:"!";background:var(--ouro);box-shadow:none}.item.s-dispensado summary b{color:var(--fraco)}.item.s-feito small{color:var(--ok)}.item.s-revisar small{color:var(--ouro)}
+.item>:not(summary){margin-left:36px}.item ol{padding-left:20px;margin-top:10px;margin-bottom:14px}.item ol li{margin-bottom:6px;overflow-wrap:anywhere}.item .quem{font-size:13px;color:var(--fraco);margin-bottom:8px}.fim.ini{justify-content:flex-start;padding-bottom:18px}
+.area{display:grid;grid-template-columns:190px 1fr;border-top:1px solid var(--linha);padding:14px 0 6px}.area h4{font-size:15px}.area .itens{margin:0}.area .itens li{border:0;padding-top:0}.area .itens li::before{top:1px}
+form.f.linha{grid-template-columns:minmax(0,420px) auto;align-items:end;justify-content:start;margin-bottom:10px}
+.aulas{list-style:none;padding:0}.aulas li{display:grid;grid-template-columns:1fr 130px 130px;gap:8px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--linha)}.aulas b{display:block;font-size:16px}.aulas span{color:var(--fraco);font-size:14px}.aulas small.t-ok{color:var(--ok)}
+.estreita{max-width:720px}.estreita form{margin-top:26px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;padding:0;margin-bottom:8px}fieldset label{display:flex;gap:10px;padding:9px 0;cursor:pointer}fieldset input,.feitos input{width:20px;height:20px;flex:none;accent-color:var(--ouro);margin-top:1px}.exp{font-size:14px;margin-top:4px}.estreita .erro{margin-bottom:10px}
+.casos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.casos button{background:var(--sup);border-left:5px solid var(--risco);padding:20px 18px;text-align:left;font-weight:700;font-size:16px;line-height:1.3}.casos button:hover{background:var(--sup2)}
+.alerta{background:#5a2416;color:#ffe6dd;padding:14px 18px;margin:14px 0 18px;font-weight:700}.passos{padding-left:24px;margin-bottom:22px}.passos li{padding:9px 0 9px 4px;overflow-wrap:anywhere}.passos.feitos{list-style:none;padding:0}.feitos li{padding:0;border-top:1px solid var(--linha)}.feitos label{display:flex;gap:12px;padding:13px 0;cursor:pointer}.feitos small{display:block;color:var(--ok);font-size:13px;margin-top:3px}
+.contatos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 26px;margin:12px 0 18px}.contatos small{display:block;color:var(--fraco)}.contatos b{overflow-wrap:anywhere}
+.urg{background:#5a2416;padding:18px 22px}
+nav button.sos{color:#ffb39f}nav button.sos[aria-current=page]{background:#5a2416;color:#fff}
+@media(max-width:1180px){.quadro{gap:28px}}
+@media(max-width:800px){#sub{padding:12px 16px 0;gap:2px 20px}.quadro,.area,form.f.linha{grid-template-columns:minmax(0,1fr)}.area{gap:10px}.notao>b{font-size:76px}.tarefas li{padding-right:0}.tarefas .leve{position:static}
+ .aulas li{grid-template-columns:1fr auto}.aulas li>div{grid-column:1/-1}.casos{grid-template-columns:1fr 1fr;gap:10px}.casos button{padding:16px 12px;font-size:14.5px}nav button{font-size:11px!important;padding:8px 2px!important;white-space:normal!important;line-height:1.25;min-height:46px}.item>:not(summary){margin-left:0}}
+/* base que a demonstração também precisa */
+form.f{display:grid;gap:14px}form.f label{font-size:13.5px;color:var(--fraco)}form.f .campo{margin-top:5px;color:var(--txt)}
+.acoes{display:flex;gap:4px 18px;flex-wrap:wrap}.sec-t{margin:38px 0 10px}.passo{margin-bottom:14px}
+body:has(#tela>.larga) #sub{max-width:1116px}body:has(#tela>.mesa) #sub{max-width:1440px}
+.boletim .cab code{width:auto;margin-left:auto}@media(max-width:800px){.boletim .cab strong{font-size:16px}.boletim .cab code{font-size:13px}}
+@media(max-width:800px){nav .num{top:-5px;right:0}}
+
 </style></head><body>
 <svg id="rosacea" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#6fb3a4" stroke-width=".7" aria-hidden="true"></svg>
 <header class="topo">
@@ -115,6 +151,7 @@ footer{align-items:center}footer a{color:inherit}
  <nav aria-label="Telas"></nav>
  <a class="quero" href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20da%20antifrIA%20e%20quero%20saber%20como%20fica%20na%20minha%20empresa." target="_blank" rel="noopener">Quero na minha empresa</a>
 </header>
+<div id="sub" role="navigation" aria-label="Partes desta tela"></div>
 <main id="tela"></main>
 <footer><span>Demonstração com empresas, bancos e dados fictícios. Nenhum pagamento é feito aqui.</span><button class="leve" id="reset">Recomeçar demonstração</button><a href="https://creativealways.com.br/solucoes/">creativealways.com.br</a></footer>
 <div id="aviso" role="status" hidden></div>
@@ -223,6 +260,144 @@ function analisarMensagem(txt,fornecedores){
 }
 if(typeof module!=='undefined')module.exports={gerarLinha,lerLinha,avaliar,analisarMensagem,emDias,mod10,dvConta,so,formatarLinha,dataBR};
 
+const Pacote=(()=>{// Pacote de proteção: conteúdo, nota e telas. Usado pela versão real, pelo servidor e pela demonstração.
+const UMDIA=864e5,VALE_TREINO=180;
+const BLINDAGEM=[
+ {id:'wpp2',g:'WhatsApp',peso:2,t:'Ligar as duas etapas no WhatsApp',p:'Sem ela, quem conseguir o código do SMS leva a sua conta.',s:['No WhatsApp, abra Configurações e toque em Conta.','Toque em Confirmação ou Verificação em duas etapas e ative.','Crie um PIN de 6 números que só o dono saiba.','Cadastre um e-mail para recuperar o PIN.']},
+ {id:'wppap',g:'WhatsApp',peso:1,rev:90,t:'Conferir os aparelhos conectados ao WhatsApp',p:'Um computador esquecido continua lendo todas as conversas.',s:['No WhatsApp, abra Aparelhos conectados.','Desconecte tudo o que você não reconhece ou não usa mais.','Repita em cada celular da empresa.']},
+ {id:'ig2',g:'Instagram',peso:2,t:'Ligar os dois fatores no Instagram',p:'É a conta que mais dá trabalho para recuperar depois.',s:['No Instagram, abra Configurações e entre na Central de Contas.','Toque em Senha e segurança e depois em Autenticação de dois fatores.','Prefira o aplicativo autenticador em vez do SMS.','Guarde os códigos de recuperação fora do celular.']},
+ {id:'iglog',g:'Instagram',peso:1,rev:90,t:'Conferir quem está dentro do Instagram',p:'Ex-agência e ex-funcionário costumam continuar conectados.',s:['Na Central de Contas, abra Senha e segurança e veja onde a conta está conectada.','Saia dos aparelhos que você não reconhece.','No Meta Business, confira quem tem acesso à página e aos anúncios.']},
+ {id:'g2',g:'Google e e-mail',peso:2,t:'Ligar as duas etapas no Google e no e-mail',p:'Quem entra no e-mail consegue trocar a senha de todo o resto.',s:['Abra myaccount.google.com/security com a conta da empresa.','Ative a verificação em duas etapas.','Se o e-mail da empresa for de outro provedor, ative lá também.','Confira se o telefone e o e-mail de recuperação são do dono.']},
+ {id:'encam',g:'Google e e-mail',peso:1,rev:90,t:'Procurar encaminhamento escondido no e-mail',p:'O golpista cria uma regra que copia seus e-mails e espera o próximo boleto.',s:['Nas configurações do e-mail, abra Encaminhamento.','Apague qualquer endereço que você não reconhece.','Abra Filtros ou Regras e confira se algum apaga ou encaminha mensagens.']},
+ {id:'gperfil',g:'Google e e-mail',peso:1,t:'Colocar o Perfil do Google no nome do dono',p:'Se a conta é da antiga agência, é ela quem manda na sua ficha.',s:['Pesquise o nome da empresa no Google, usando a conta dela.','No menu do perfil, abra Configurações e depois Pessoas e acesso.','Confirme que o proprietário principal é você.','Retire quem não trabalha mais com a empresa.']},
+ {id:'exfunc',g:'Acessos',peso:2,rev:90,t:'Tirar o acesso de quem saiu da empresa',p:'Faça a lista de quem saiu no último ano, com agências e técnicos.',s:['Confira e-mail, WhatsApp, redes sociais, sistema de vendas e banco.','Retire cada pessoa que saiu.','Troque as senhas que ela conhecia.']},
+ {id:'cofre',g:'Acessos',peso:1,t:'Guardar as senhas em um cofre',p:'Senha repetida, em papel ou no grupo é a porta mais fácil.',s:['Escolha um gerenciador de senhas conhecido e instale nos aparelhos.','Crie uma senha diferente para cada conta.','Cada pessoa usa o próprio acesso, sem senha dividida.']},
+ {id:'dominio',g:'Acessos',peso:1,t:'Colocar o domínio no nome da empresa',p:'Quem é o titular decide o destino do site e dos e-mails.',s:['Veja no Vigia em nome de quem o domínio está.','Se for de terceiro, peça a transferência de titularidade.','Deixe a renovação automática ligada.']},
+ {id:'banco',g:'Dinheiro',peso:2,t:'Exigir a aprovação do dono no banco',p:'Quem prepara o pagamento não deve ser quem libera.',s:['No banco, crie um usuário só para quem prepara pagamentos.','Deixe a liberação com o dono.','Reduza o limite do Pix ao que a empresa usa no dia a dia.']},
+ {id:'backup',g:'Computadores',peso:2,rev:90,t:'Testar a cópia de segurança',p:'Se um vírus travar os arquivos, é ela que faz a empresa voltar a trabalhar.',s:['Ligue a cópia automática dos arquivos importantes.','Mantenha outra cópia em um HD que fica desconectado.','Abra um arquivo da cópia para provar que ela funciona.']},
+ {id:'atual',g:'Computadores',peso:1,rev:90,t:'Atualizar computadores e celulares',p:'Atualização atrasada deixa aberta uma falha que já é conhecida.',s:['Ligue as atualizações automáticas nos computadores e celulares.','No Windows, abra Segurança do Windows e confira se o antivírus está ativo.','Retire programas de acesso remoto que ninguém usa.']},
+ {id:'celular',g:'Computadores',peso:1,t:'Bloquear e localizar os celulares',p:'No celular da empresa estão o banco, o WhatsApp e o e-mail.',s:['Use bloqueio de tela com senha, digital ou rosto.','Ligue a localização do aparelho, para poder apagar tudo de longe.','Esconda o conteúdo das mensagens na tela bloqueada.']}];
+const AULAS=[
+ {id:'boleto',t:'O boleto que troca de dono',i:'O golpista copia o boleto do fornecedor e muda só a conta que recebe.',p:['Confira o banco, o CNPJ e o valor com o cadastro, não com o próprio boleto.','Aviso de “mudamos de banco” pede ligação para o número que você já tinha.','No aplicativo do banco, leia o nome de quem vai receber antes de confirmar.'],
+  q:[['Chegou o boleto do fornecedor de sempre, mas de outro banco. O que fazer?',['Pagar, porque o logotipo está certo','Ligar para o telefone que já está no cadastro','Responder o e-mail perguntando se está certo'],1,'Se o e-mail foi invadido, quem responde é o golpista.'],['Qual é a última conferência antes de confirmar?',['O nome de quem vai receber, no aplicativo do banco','A data em que o e-mail chegou','A cor do boleto'],0,'O nome no banco mostra para onde o dinheiro vai de verdade.'],['O telefone para confirmar deve vir de onde?',['Do próprio boleto','Da assinatura do e-mail','Do contrato ou do cadastro'],2,'O contato da cobrança falsa leva direto ao golpista.']]},
+ {id:'pix',t:'Pix falso e chave nova',i:'Um comprovante bonito não quer dizer que o dinheiro entrou.',p:['Só entregue o produto depois de ver o valor no extrato da empresa.','Chave Pix nova de fornecedor é mudança de dados e precisa de ligação.','Pedido para devolver um Pix recebido se resolve pela função de devolução do banco, nunca em outra chave.'],
+  q:[['O cliente mostra o comprovante e tem pressa. O que vale?',['O comprovante no celular dele','A palavra do cliente','O valor no extrato da empresa'],2,'Comprovante pode ser editado ou ser só um agendamento.'],['Alguém fez um Pix “por engano” e pede de volta em outra chave.',['Usar a função de devolver, dentro do Pix recebido','Mandar para a chave nova','Ignorar para sempre'],0,'Assim o dinheiro volta para a mesma conta que enviou.'],['O fornecedor mandou uma chave Pix nova pelo WhatsApp.',['Pagar um valor pequeno para testar','Ligar para o número do cadastro antes','Perguntar no mesmo WhatsApp'],1,'O WhatsApp dele pode estar com o golpista.']]},
+ {id:'chefe',t:'O chefe com número novo',i:'A foto é a do dono, o nome também. O número não.',p:['Foto e nome qualquer pessoa copia. Ligue para o número antigo.','Código que chega por SMS não se passa para ninguém.','Combinem uma palavra que só a equipe conhece para pedidos de dinheiro.'],
+  q:[['O “dono” pede um Pix por um número novo.',['Fazer, porque a foto é dele','Pedir uma foto do documento','Ligar para o número antigo dele'],2,'Foto e documento se falsificam. A ligação para o número antigo confirma.'],['Pedem o código de 6 números que chegou por SMS.',['Não passar para ninguém','Passar se for o suporte','Passar só os 3 primeiros'],0,'Com o código, a pessoa entra na sua conta.'],['Para que serve a palavra combinada?',['Para entrar no sistema','Para confirmar quem está pedindo dinheiro','Para trocar a senha do Wi-Fi'],1,'Quem não sabe a palavra não recebe.']]},
+ {id:'link',t:'Link, e-mail e suporte falsos',i:'O golpe que rouba a senha começa com um clique e um susto.',p:['Entre no banco digitando o endereço, nunca pelo link da mensagem.','Nenhum banco pede para instalar programa ou aproximar o cartão.','Leia o endereço do remetente até o fim, letra por letra.'],
+  q:[['O banco liga pedindo para instalar um aplicativo de segurança.',['Instalar enquanto está na ligação','Desligar e ligar para o número do cartão','Pedir o nome do atendente e instalar'],1,'Com o programa, o golpista controla o seu aparelho.'],['Chegou um link dizendo que a conta será bloqueada hoje.',['Abrir o banco pelo aplicativo de sempre','Clicar rápido para resolver','Encaminhar no grupo para todos abrirem'],0,'A pressa é parte do golpe.'],['Qual remetente merece desconfiança?',['O endereço que está no cadastro','O mesmo e-mail do mês passado','Um endereço com uma letra a mais'],2,'Uma letra diferente já é outro dono.']]},
+ {id:'voz',t:'Voz e vídeo imitados por IA',i:'Poucos segundos de áudio bastam para copiar uma voz.',p:['Voz igual não é prova. Desligue e ligue você.','Pedido de dinheiro com segredo e pressa é sinal de golpe, até em vídeo.','Use a palavra combinada quando o pedido for fora do comum.'],
+  q:[['Chegou um áudio com a voz do dono pedindo uma transferência.',['Transferir, porque a voz é dele','Pedir outro áudio','Desligar e ligar para o número dele'],2,'Outro áudio também pode ser imitado.'],['Na chamada de vídeo, a pessoa pede sigilo e pressa.',['Confirmar por outro caminho antes','Fazer logo, já que você viu o rosto','Pedir para falar mais alto'],0,'Vídeo também pode ser falso.'],['Pedido urgente e fora do comum. O que ajuda?',['Responder com um emoji','A palavra combinada da equipe','Esperar o fim do mês'],1,'É simples, e a IA não conhece.']]}];
+const CASOS=[
+ {id:'pix',t:'Paguei um Pix para golpista',u:'O pedido de devolução pode ser feito em até 80 dias, mas a chance cai a cada minuto.',s:['Abra o aplicativo do banco, entre no Pix e conteste a transação como golpe. Isso aciona o MED, o mecanismo de devolução.','Ligue para o banco, conte o que houve e anote o protocolo.','Guarde o comprovante, a conversa e o número do golpista. Não apague nada.','Registre o boletim de ocorrência na delegacia online do seu estado.','Avise a equipe para ninguém pagar de novo.','Acompanhe a resposta no aplicativo. A devolução depende de haver dinheiro na conta que recebeu.']},
+ {id:'boleto',t:'Paguei um boleto falso',u:'Fale com o banco agora. Quanto antes, maior a chance de segurar o valor.',s:['Ligue para o banco por onde você pagou, diga que é fraude e peça a contestação. Anote o protocolo.','Descubra no comprovante qual banco recebeu e avise esse banco também.','Avise o fornecedor de verdade, pelo telefone do cadastro.','Guarde o boleto, o e-mail e o comprovante.','Registre o boletim de ocorrência na delegacia online do seu estado.','Troque a senha do e-mail por onde o boleto chegou e procure encaminhamentos escondidos.']},
+ {id:'whatsapp',t:'Levaram meu WhatsApp',u:'Avise os clientes já. O golpista começa a pedir dinheiro em minutos.',s:['Instale o WhatsApp no seu celular e registre o seu número. O código chega por SMS e tira o golpista da conta.','Se pedir um PIN que você não criou, espere 7 dias e tente de novo. O golpista já terá saído quando você usou o código do SMS.','Avise clientes, fornecedores e equipe por ligação e pelas redes sociais.','Se o SMS não chega, ligue para a operadora. Podem ter transferido o seu chip.','Depois de entrar, ligue a verificação em duas etapas e desconecte os outros aparelhos.','Registre o boletim de ocorrência.']},
+ {id:'instagram',t:'Invadiram meu Instagram',u:'Use só o caminho oficial. Quem oferece recuperar por dinheiro costuma ser outro golpe.',s:['Abra instagram.com/hacked no celular em que você sempre usou a conta.','Procure no e-mail uma mensagem do Instagram avisando da troca e desfaça por ela.','Troque a senha do e-mail ligado à conta.','Avise os seguidores por outro canal, para ninguém comprar nem fazer Pix.','Confira os anúncios e o cartão cadastrado na Meta.','Quando voltar, ligue os dois fatores e tire os aparelhos estranhos.']},
+ {id:'email',t:'Entraram no meu e-mail',u:'O e-mail abre a porta de todas as outras contas.',s:['Troque a senha em um aparelho limpo. No Google, use accounts.google.com/signin/recovery se não conseguir entrar.','Saia de todos os aparelhos conectados.','Apague encaminhamentos e filtros que você não criou.','Troque a senha do banco, das redes sociais e dos sistemas que usam esse e-mail.','Avise fornecedores e clientes para não aceitarem mudança de conta.','Ligue a verificação em duas etapas.']},
+ {id:'virus',t:'Computador travado ou com vírus',u:'Desconecte da internet antes de qualquer outra coisa.',s:['Tire o cabo de rede e desligue o Wi-Fi do computador. Não formate ainda.','Desconecte o HD de cópia de segurança, para ele não ser atingido.','Não pague resgate. Pagar não garante os arquivos de volta.','Chame um técnico de confiança, pelo contato que você já tinha.','De outro aparelho, troque as senhas usadas naquele computador, começando pelo banco.','Fotografe a tela e registre o boletim de ocorrência.','Volte os arquivos da cópia de segurança só depois da limpeza.']},
+ {id:'dados',t:'Vazaram dados de clientes',u:'Quando há risco relevante para as pessoas, a lei dá prazo de 3 dias úteis para comunicar. Para empresa de pequeno porte, o prazo é em dobro.',s:['Feche a origem: troque senhas, retire acessos e tire do ar o que está exposto.','Anote o que vazou, de quantas pessoas, quando e como você descobriu.','Chame um advogado no mesmo dia, para avaliar o risco e o prazo.','Se houver risco relevante, comunique a ANPD pelo site gov.br/anpd e avise as pessoas afetadas.','Explique aos clientes o que aconteceu e o que eles devem fazer.','Guarde o registro do incidente, mesmo que não precise comunicar.']}];
+const CONTATOS={banco:'Banco ou gerente',ti:'Técnico de informática',advogado:'Advogado',contador:'Contador'};
+const GRUPOS=[['Painel',['painel']],['Pagamentos',['conferir','aprovar','fornecedores']],['Proteção',['blindagem','vigia']],['É golpe?',['golpe']],['Equipe',['treino','equipe']],['Fui invadido',['socorro']]];
+const situacao=(b,agora=Date.now())=>x=>{const m=b[x.id];if(!m)return'falta';if(m.estado==='dispensado')return'dispensado';return x.rev&&agora-m.quando>x.rev*UMDIA?'revisar':'feito'};
+const treinoVale=(q,agora=Date.now())=>!!q&&agora-q<VALE_TREINO*UMDIA;
+const achadosDe=v=>v.flatMap(x=>Object.values(x.achados||{}).flat().map(a=>({...a,vid:x.id,dominio:x.dominio})));
+// Nota de 0 a 100. Mede o que foi feito aqui, não garante que a empresa está segura.
+function calcularNota(d,agora=Date.now()){
+  const sit=situacao(d.blindagem,agora),usa=BLINDAGEM.filter(x=>sit(x)!=='dispensado'),pt=usa.reduce((t,x)=>t+x.peso,0),
+   bl=pt?usa.reduce((t,x)=>t+(sit(x)==='feito'?x.peso:sit(x)==='revisar'?x.peso/2:0),0)/pt:1,
+   ach=achadosDe(d.vigia),ris=ach.filter(a=>a.nivel==='risco'),ate=ach.filter(a=>a.nivel==='atencao'),
+   vi=d.vigia.some(v=>v.ultimo)?Math.max(0,1-ris.length*.5-ate.length*.2):0,
+   gente=d.pessoas,eq=gente.length?gente.reduce((t,p)=>t+AULAS.filter(a=>treinoVale(p.aulas[a.id],agora)).length,0)/(gente.length*AULAS.length):0,
+   pg=d.fornecedores?Math.min(d.fornecedores,5)/5*.75+(d.atrasados?0:.25):0;
+  const partes=[{t:'Blindagem',tela:'blindagem',v:bl,max:40,d:`${usa.filter(x=>sit(x)==='feito').length} de ${usa.length} itens em dia`},
+   ...(d.semSite?[]:[{t:'Vigia',tela:'vigia',v:vi,max:25,d:!d.vigia.length?'Nenhum site cadastrado':ris.length+ate.length?`${ris.length+ate.length} ${ris.length+ate.length===1?'ponto':'pontos'} para resolver`:'Nada para resolver'}]),
+   {t:'Pagamentos',tela:'fornecedores',v:pg,max:20,d:`${d.fornecedores} ${d.fornecedores===1?'fornecedor cadastrado':'fornecedores cadastrados'}`},
+   {t:'Treinamento',tela:'treino',v:eq,max:15,d:`${gente.filter(p=>AULAS.every(a=>treinoVale(p.aulas[a.id],agora))).length} de ${gente.length} ${gente.length===1?'pessoa em dia':'pessoas em dia'}`}];
+  const max=partes.reduce((t,p)=>t+p.max,0),total=Math.round(partes.reduce((t,p)=>t+p.v*p.max,0)/max*100),fazer=[];
+  const f=(o,nivel,titulo,detalhe,tela,botao)=>fazer.push({o,nivel,titulo,detalhe,tela,botao});
+  d.ocorrencias.filter(o=>!o.fim).forEach(o=>f(0,'risco',`Em andamento: ${CASOS.find(c=>c.id===o.tipo)?.t||'ocorrência'}`,'Ainda há passos para concluir.','socorro','Continuar'));
+  if(d.novos)f(1,'atencao',d.novos===1?'1 cobrança chegou para pagar':`${d.novos} cobranças chegaram para pagar`,'Confira antes de o dinheiro sair.','conferir','Conferir');
+  if(d.parados)f(1,'risco',d.parados===1?'1 pagamento espera a sua decisão':`${d.parados} pagamentos esperam a sua decisão`,'Só saem do caixa com o seu ok.','aprovar','Decidir');
+  ris.forEach(a=>f(2,'risco',a.titulo,a.detalhe,'vigia','Ver'));
+  if(!d.semSite&&!d.vigia.length)f(3,'atencao','Coloque o site da empresa no Vigia','Leva um minuto, basta digitar o endereço.','vigia','Cadastrar');
+  if(d.fornecedores<5)f(3,'atencao','Cadastre os 5 fornecedores que mais recebem','É com o cadastro que cada cobrança é comparada.','fornecedores','Cadastrar');
+  BLINDAGEM.forEach(x=>{const s=sit(x);if(s==='falta')f(x.peso===2?4:7,'atencao',x.t,x.p,'blindagem','Fazer');if(s==='revisar')f(5,'atencao','Hora de revisar: '+x.t,`A última conferência passou de ${x.rev} dias.`,'blindagem','Revisar')});
+  ate.forEach(a=>f(5,'atencao',a.titulo,a.detalhe,'vigia','Ver'));
+  if(eq<1&&gente.length)f(6,'atencao','A equipe ainda tem aulas para fazer','São 5 aulas curtas, com 3 perguntas cada.','treino','Abrir');
+  return{total,partes,fazer:fazer.sort((a,b)=>a.o-b.o)};
+}
+const corrigir=(id,r)=>{const a=AULAS.find(x=>x.id===id);return!!a&&Array.isArray(r)&&r.length===a.q.length&&a.q.every((q,i)=>q[2]===r[i])};
+
+// Telas. h = {T,D,e,dados(),dono(),eu(),ir(tela),avisar(t),acao(nome,...args)}
+function telasPacote(h){
+ const{T,D,e}=h,$=(s,r=T)=>r.querySelector(s),$$=(s,r=T)=>[...r.querySelectorAll(s)];
+ const dia=t=>new Date(t).toLocaleDateString('pt-BR'),hora=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const li=(n,t,d,extra='')=>`<li class="${n}"><b>${e(t)}</b><span>${e(d)}</span>${extra}</li>`;
+ const faz=(b,fn)=>{b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn()}catch(z){h.avisar(z.message)}finally{b.disabled=false}}};
+ let aberto='',caso='';
+ function painel(){
+  const n=calcularNota(h.dados()),v=n.fazer.slice(0,5),faixa=n.total>=80?['ok','Em dia']:n.total>=50?['atencao','Falta<br>pouco']:['risco','Precisa<br>de atenção'];
+  T.innerHTML=`<div class="larga"><div class="quadro"><section class="papel boletim" aria-label="Nota de segurança"><div class="cab"><strong>Segurança da empresa</strong><code>${dia(Date.now())}</code></div>
+   <div class="notao"><b>${n.total}</b><span>de 100</span><div class="carimbo ${faixa[0]}">${faixa[1]}</div></div>
+   ${n.partes.map(p=>`<button class="linhan" data-ir="${p.tela}"><span><b>${p.t}</b>${e(p.d)}</span><i>${Math.round(p.v*100)}%</i><meter min="0" max="100" value="${Math.round(p.v*100)}" aria-hidden="true"></meter></button>`).join('')}</section>
+  <section><h2>Resolva primeiro</h2>${v.length?`<ul class="itens tarefas">${v.map(x=>li(x.nivel,x.titulo,x.detalhe,`<button class="leve" data-ir="${x.tela}">${x.botao}</button>`)).join('')}</ul>${n.fazer.length>5?`<p class="intro">E mais ${n.fazer.length-5} depois ${n.fazer.length-5===1?'deste':'destes'}.</p>`:''}`:'<p class="intro">Tudo em dia. A antifrIA avisa quando algo mudar ou quando chegar a hora de revisar.</p>'}</section></div>
+  <p class="intro">A nota mede o que já foi feito aqui. Ela reduz o risco, mas não substitui o antivírus nem garante que um golpe não aconteça.</p></div>`;
+  $$('[data-ir]').forEach(b=>b.onclick=()=>h.ir(b.dataset.ir))}
+ function blindagem(){
+  const b=h.dados().blindagem,sit=situacao(b),gs=[...new Set(BLINDAGEM.map(x=>x.g))],R={falta:'Falta fazer',feito:'Em dia',revisar:'Hora de revisar',dispensado:'Não usamos'};
+  T.innerHTML=`<div class="larga"><h2>Blindagem</h2><p class="intro">Feche as portas por onde os golpes entram. Você faz nos seus aplicativos e marca aqui. Nunca digite uma senha nesta tela e não passe senha para ninguém, nem para a Creative Always.</p>${gs.map(g=>`<section class="grupo"><h3>${g}</h3>${BLINDAGEM.filter(x=>x.g===g).map(x=>{const s=sit(x),m=b[x.id];return`<details class="item s-${s}" data-d="${x.id}" ${aberto===x.id?'open':''}><summary><b>${x.t}</b><small>${R[s]}</small></summary><p>${x.p}</p><ol>${x.s.map(z=>`<li>${z}</li>`).join('')}</ol>${m?`<p class="quem">Marcado por ${e(m.quem)} em ${dia(m.quando)}.</p>`:''}<div class="fim ini">${s!=='feito'?`<button class="bt" data-m="feito">${s==='revisar'?'Revisei agora':'Já fiz'}</button>`:''}${s==='falta'?'<button class="bt sec" data-m="dispensado">Não usamos</button>':''}${m?'<button class="leve" data-m="">Desmarcar</button>':''}</div></details>`}).join('')}</section>`).join('')}</div>`;
+  $$('details').forEach(d=>d.ontoggle=()=>{if(d.open)aberto=d.dataset.d;else if(aberto===d.dataset.d)aberto=''});
+  $$('[data-m]').forEach(z=>faz(z,async()=>{const id=z.closest('details').dataset.d,m=z.dataset.m;await h.acao('blindar',id,m);aberto='';blindagem();$(`[data-d="${id}"] summary`)?.focus();h.avisar(m==='feito'?'Item em dia':m?'Item retirado da nota':'Item desmarcado')}))}
+ function vigia(){
+  const d=h.dados(),A={site:'Site',dominio:'Domínio',email:'E-mail',parecidos:'Endereços parecidos'};
+  T.innerHTML=`<div class="larga"><h2>Vigia</h2><p class="intro">Acompanha o que qualquer pessoa consegue ver de fora: o site, o vencimento do domínio, a proteção do e-mail e endereços parecidos com o seu.</p>
+  ${d.vigia.map(v=>`<section class="grupo"><div class="soma"><div><h3>${e(v.dominio)}</h3><small>${v.ultimo?`Verificado em ${hora(v.ultimo)}`:'Ainda não verificado'}</small></div><div class="acoes"><button class="bt sec" data-ver="${e(v.id)}">Verificar agora</button><button class="leve" data-tira="${e(v.id)}">Remover</button></div></div>${Object.entries(A).map(([k,t])=>v.achados?.[k]?.length?`<div class="area"><h4>${t}</h4><ul class="itens">${v.achados[k].map(a=>li(a.nivel,a.titulo,a.detalhe,a.parecido&&a.nivel!=='ok'?`<button class="leve" data-con="${e(a.parecido)}" data-v="${e(v.id)}">Conheço este endereço</button>`:'')).join('')}</ul></div>`:'').join('')}</section>`).join('')}
+  ${d.vigia.length<3&&!d.semSite?`<form class="f linha"><label>${d.vigia.length?'Vigiar outro endereço':'Endereço do site da empresa'}<input class="campo" name="dominio" autocapitalize="none" placeholder="suaempresa.com.br"></label><button class="bt">Começar a vigiar</button><p class="erro int" role="alert"></p></form>`:''}
+  ${!d.vigia.length?`<button class="leve" id="sem">${d.semSite?'Agora a empresa tem site':'A empresa não tem site próprio'}</button>`:''}
+  ${d.alertas.length?`<h2 class="sec-t">O que o Vigia já avisou</h2><table><thead><tr><th>Quando</th><th>Aviso</th><th>Situação</th></tr></thead><tbody>${d.alertas.map(a=>`<tr><td>${hora(a.aberto)}</td><td><b>${e(a.titulo)}</b><br>${e(a.dominio)}</td><td class="${a.fechado?'t-ok':'t-atencao'}">${a.fechado?`Resolvido em ${dia(a.fechado)}`:'Em aberto'}</td></tr>`).join('')}</tbody></table>`:''}</div>`;
+  $$('[data-ver]').forEach(b=>faz(b,async()=>{b.textContent='Verificando…';try{await h.acao('verificar',b.dataset.ver)}finally{vigia()}h.avisar('Verificação concluída')}));
+  $$('[data-tira]').forEach(b=>faz(b,async()=>{if(!b.dataset.certo){b.dataset.certo=1;b.textContent='Remover mesmo? Clique de novo';return}await h.acao('desvigiar',b.dataset.tira);vigia();h.avisar('Endereço removido do Vigia')}));
+  $$('[data-con]').forEach(b=>faz(b,async()=>{await h.acao('conheco',b.dataset.v,b.dataset.con);vigia();h.avisar('Certo, este endereço não gera mais aviso')}));
+  const s=$('#sem');if(s)faz(s,async()=>{await h.acao('semSite',!d.semSite);vigia()});
+  const q=$('form');if(q){q.noValidate=true;q.onsubmit=async x=>{x.preventDefault();const b=$('button',q),er=$('.erro',q);if(b.disabled)return;if(!q.dominio.value.trim())return er.textContent='Digite o endereço do site.';er.textContent='';b.disabled=true;b.textContent='Verificando…';try{await h.acao('vigiar',q.dominio.value);vigia();h.avisar('Endereço no Vigia')}catch(z){er.textContent=z.message;b.disabled=false;b.textContent='Começar a vigiar'}}}}
+ function treino(){
+  const d=h.dados(),eu=d.pessoas.find(p=>p.eu),n=AULAS.filter(a=>treinoVale(eu?.aulas[a.id])).length;
+  T.innerHTML=`<div class="larga"><h2>Treinamento</h2><p class="intro">São 5 aulas de poucos minutos, com 3 perguntas cada. Valem por 6 meses, porque os golpes mudam. Você fez ${n} de ${AULAS.length}.</p><ul class="aulas">${AULAS.map(a=>{const q=eu?.aulas[a.id],ok=treinoVale(q);return`<li><div><b>${a.t}</b><span>${a.i}</span></div><button class="bt ${ok?'sec':''}" data-a="${a.id}">${ok?'Rever':q?'Refazer':'Começar'}</button><small class="${ok?'t-ok':''}">${ok?`Feita em ${dia(q)}`:q?'Venceu':'Falta fazer'}</small></li>`}).join('')}</ul>
+  ${h.dono()?`<h2 class="sec-t">Quem já fez</h2><table><thead><tr><th>Pessoa</th>${AULAS.map((a,i)=>`<th>Aula ${i+1}</th>`).join('')}</tr></thead><tbody>${d.pessoas.map(p=>`<tr><td><b>${e(p.nome)}</b></td>${AULAS.map((a,i)=>{const ok=treinoVale(p.aulas[a.id]);return`<td data-r="Aula ${i+1}" class="${ok?'t-ok':''}">${ok?'Feita':'Falta'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`:''}</div>`;
+  $$('[data-a]').forEach(b=>b.onclick=()=>aula(b.dataset.a))}
+ function aula(id){
+  const a=AULAS.find(x=>x.id===id);
+  T.innerHTML=`<div class="larga estreita"><button class="leve" id="volta">Voltar às aulas</button><h2>${a.t}</h2><p class="intro">${a.i}</p><ul class="itens">${a.p.map(p=>`<li class="ok"><b>${p}</b></li>`).join('')}</ul><form><h3>Teste rápido</h3>${a.q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}<p class="exp" hidden></p></fieldset>`).join('')}<p class="erro" role="alert"></p><button class="bt">Conferir respostas</button></form></div>`;
+  scrollTo(0,0);$('#volta').onclick=()=>{treino();scrollTo(0,0)};const f=$('form');
+  f.onsubmit=async x=>{x.preventDefault();const r=a.q.map((q,i)=>f['q'+i].value===''?null:+f['q'+i].value),er=$('.erro'),b=$('button:not([type=button])',f);if(b.disabled)return;if(r.includes(null))return er.textContent='Responda as 3 perguntas.';
+   $$('fieldset').forEach((s,i)=>{const ok=r[i]===a.q[i][2],p=$('.exp',s);p.hidden=false;p.className='exp '+(ok?'t-ok':'t-risco');p.textContent=(ok?'Certo. ':'Ainda não. ')+a.q[i][3]});
+   if(!corrigir(id,r))return er.textContent='Mude as respostas marcadas e confira de novo.';er.textContent='';b.disabled=true;
+   try{await h.acao('treinar',id,r);b.outerHTML='<p class="passo t-ok"><b>Aula concluída.</b></p><button type="button" class="bt" id="mais">Ver as outras aulas</button>';$('#mais').onclick=()=>{treino();scrollTo(0,0)};$('#mais').focus()}catch(z){er.textContent=z.message;b.disabled=false}}}
+ function socorro(){
+  const d=h.dados(),ab=d.ocorrencias.filter(o=>!o.fim),fe=d.ocorrencias.filter(o=>o.fim),o=d.ocorrencias.find(x=>x.id===caso);if(o)return passos(o);caso='';
+  const c=Object.entries(CONTATOS).filter(([k])=>d.contatos[k]);
+  T.innerHTML=`<div class="larga">${ab.length?`<div class="soma urg"><div><h2>Em andamento</h2><p>${ab.map(x=>e(CASOS.find(z=>z.id===x.tipo)?.t)).join(', ')}</p></div><button class="bt" data-o="${e(ab[0].id)}">Continuar</button></div>`:''}<h2>O que aconteceu?</h2><p class="intro">Escolha o caso e siga os passos na ordem. A antifrIA anota a hora de cada um, o que ajuda no banco e na polícia.</p><div class="casos">${CASOS.map(x=>`<button data-c="${x.id}">${x.t}</button>`).join('')}</div>
+  <h2 class="sec-t">Quem chamar</h2>${c.length?`<ul class="contatos">${c.map(([k,t])=>`<li><small>${t}</small><b>${e(d.contatos[k])}</b></li>`).join('')}</ul>`:`<p class="intro">Nenhum contato salvo. Deixe pronto antes de precisar.</p>`}${h.dono()?`<button class="bt sec" id="ct">${c.length?'Mudar contatos':'Salvar contatos'}</button>`:''}
+  ${fe.length?`<h2 class="sec-t">Casos encerrados</h2><table><thead><tr><th>Começou</th><th>Caso</th><th>Quem abriu</th><th>Encerrado</th></tr></thead><tbody>${fe.map(x=>`<tr><td>${hora(x.inicio)}</td><td><button class="leve" data-o="${e(x.id)}">${e(CASOS.find(z=>z.id===x.tipo)?.t)}</button></td><td data-r="Quem abriu">${e(x.quem)}</td><td data-r="Encerrado">${hora(x.fim)}</td></tr>`).join('')}</tbody></table>`:''}</div>`;
+  $$('[data-c]').forEach(b=>b.onclick=()=>previa(b.dataset.c));$$('[data-o]').forEach(b=>b.onclick=()=>{caso=b.dataset.o;socorro();scrollTo(0,0)});
+  if($('#ct'))$('#ct').onclick=contatos}
+ function previa(id){
+  const c=CASOS.find(x=>x.id===id),o=h.dados().ocorrencias.find(x=>x.tipo===id&&!x.fim);if(o){caso=o.id;return socorro()}
+  T.innerHTML=`<div class="larga estreita"><button class="leve" id="volta">Voltar</button><h2>${c.t}</h2><p class="alerta">${c.u}</p><ol class="passos">${c.s.map(s=>`<li>${s}</li>`).join('')}</ol><button class="bt parar" id="abre">Aconteceu agora, quero marcar os passos</button></div>`;
+  scrollTo(0,0);$('#volta').onclick=()=>{caso='';socorro()};faz($('#abre'),async()=>{caso=await h.acao('ocorrer',id);socorro();scrollTo(0,0)})}
+ function passos(o){
+  const c=CASOS.find(x=>x.id===o.tipo),f=i=>o.passos.find(p=>p.i===i),n=o.passos.length,txt=`${c.t}. Começou em ${hora(o.inicio)}, aberto por ${o.quem}.\n`+c.s.map((s,i)=>`${f(i)?`[feito em ${hora(f(i).quando)} por ${f(i).quem}]`:'[falta]'} ${s}`).join('\n');
+  T.innerHTML=`<div class="larga estreita"><button class="leve" id="volta">Voltar</button><h2>${c.t}</h2><p class="alerta">${c.u}</p><p class="recado">Aberto por <b>${e(o.quem)}</b> em ${hora(o.inicio)}. ${n} de ${c.s.length} passos feitos.</p><ol class="passos feitos">${c.s.map((s,i)=>`<li><label><input type="checkbox" data-p="${i}" ${f(i)?'checked':''} ${o.fim?'disabled':''}><span>${s}${f(i)?`<small>${e(f(i).quem)}, ${hora(f(i).quando)}</small>`:''}</span></label></li>`).join('')}</ol>${o.fim?`<p class="passo t-ok">Encerrado em ${hora(o.fim)}.</p>`:''}<div class="fim ini"><button class="bt sec" id="copia">Copiar relatório</button>${!o.fim&&h.dono()?'<button class="bt" id="fecha">Encerrar caso</button>':''}</div></div>`;
+  $('#volta').onclick=()=>{caso='';socorro();scrollTo(0,0)};
+  $$('[data-p]').forEach(x=>x.onchange=async()=>{const i=x.dataset.p;x.disabled=true;try{await h.acao('passo',o.id,+i,x.checked)}catch(z){h.avisar(z.message)}if(caso===o.id&&$(".feitos")){socorro();$(`[data-p="${i}"]`)?.focus()}});
+  $('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(txt);h.avisar('Relatório copiado')}catch{h.avisar('Não deu para copiar neste aparelho')}};
+  if($('#fecha'))faz($('#fecha'),async()=>{await h.acao('encerrar',o.id);caso='';socorro();h.avisar('Caso encerrado')})}
+ function contatos(){
+  const c=h.dados().contatos;D.innerHTML=`<h2>Quem chamar na emergência</h2><p class="intro">Use telefones de contrato, cartão ou site oficial. Nunca o número que veio numa mensagem.</p><form>${Object.entries(CONTATOS).map(([k,t])=>`<label class="int">${t}<input class="campo" name="${k}" maxlength="100" placeholder="Nome e telefone" value="${e(c[k]||'')}"></label>`).join('')}<p class="int erro" role="alert"></p><div class="int fim"><button type="button" class="bt sec" id="x">Cancelar</button><button class="bt">Salvar contatos</button></div></form>`;
+  $('#x',D).onclick=()=>D.close();const f=$('form',D);f.onsubmit=async x=>{x.preventDefault();const o={};for(const k in CONTATOS)o[k]=f[k].value.trim();try{await h.acao('contatos',o);D.close();socorro();h.avisar('Contatos salvos')}catch(z){$('.erro',D).textContent=z.message}};D.showModal()}
+ return{painel,blindagem,vigia,treino,socorro};
+}
+return{BLINDAGEM,AULAS,CASOS,CONTATOS,GRUPOS,calcularNota,corrigir,telasPacote}})();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 (()=>{let h='';for(const[cx,cy,R]of[[1080,190,330],[250,760,300]])for(let k=0;k<15;k++){let d='';for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=R*(.36+k*.042)+R*.13*Math.sin(t*12+k*.42);d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy+r*Math.sin(t)).toFixed(1)}h+=`<path d="${d}Z"/>`}$('#rosacea').innerHTML=h})();
@@ -234,27 +409,42 @@ function inicio(){
  {id:3,nome:'Contábil Horizonte',cnpj:'33.444.000/0001-00',banco:'992',pix:'contato@horizonte.exemplo',email:'contato@horizonte.exemplo',tel:'(27) 5550-0115',min:1200,max:1400},
  {id:4,nome:'Transportes Vale Claro',cnpj:'44.555.000/0001-00',banco:'990',pix:'44.555.000/0001-00',email:'cobranca@valeclaro.exemplo',tel:'(27) 5550-0163',min:1500,max:4200}];
  const b=(o,bco,dias,livre)=>({tipo:'boleto',estado:'novo',venc:emDias(dias),linha:gerarLinha(bco,emDias(dias),o.valor,livre),...o});
- S={tela:'conferir',sel:1,prox:20,limite:10000,F,msg:'',res:null,I:[
+ S={tela:'painel',sel:1,prox:20,limite:10000,F,msg:'',res:null,I:[
  b({id:1,f:1,nome:'Distribuidora Serra Azul Ltda',cnpj:'77.888.000/0001-00',valor:8460,remetente:'financeiro@serra-azul.exemplo',recado:'Mudamos de banco. Favor usar este novo boleto e desconsiderar o anterior.'},'993',2,'4021700083915520077164308'),
  b({id:2,f:3,nome:'Contábil Horizonte S/S',cnpj:'33.444.000/0001-00',valor:1280,remetente:'contato@horizonte.exemplo',recado:'Segue o boleto dos honorários deste mês.'},'992',5,'1093300045820001176290415'),
  b({id:3,f:2,nome:'Embalagens Porto Norte Ltda',cnpj:'22.333.000/0001-00',valor:18400,remetente:'boletos@portonorte.exemplo',recado:'Boleto do pedido 3318, conforme combinado.'},'991',9,'7745100098120033180002641'),
  {id:4,tipo:'pix',estado:'novo',f:4,nome:'Transportes Vale Claro',cnpj:'44.555.000/0001-00',valor:3150,venc:emDias(0),chave:'recebimentos.vc@correio.exemplo',remetente:'cobranca@valeclaro.exemplo',recado:'Nossa chave antiga está com problema. Pode pagar nesta aqui?'},
  b({id:5,f:null,nome:'Cadastro Anual de Empresas',cnpj:'66.777.000/0001-00',valor:489.9,remetente:'aviso@cadastro-anual.exemplo',recado:'Taxa anual obrigatória. O não pagamento cancela o seu CNPJ.'},'993',1,'5500120000489900010073326')],
  H:[{nome:'Papelaria Bela Vista',valor:2370,acao:'Bloqueado',quando:emDias(-6),motivo:'O banco mudou'},{nome:'Contábil Horizonte',valor:1280,acao:'Liberado',quando:emDias(-27),motivo:'Tudo igual ao cadastro'}],
- V:[{id:1,n:'risco',t:'Registraram um endereço parecido com o seu',d:'lojamodelo-pagamentos.exemplo foi criado há 3 dias. Pode ser usado para cobrar seus clientes.',a:'Marcar como avisados'},
- {id:2,n:'risco',t:'2 e-mails da empresa apareceram em vazamento',d:'vendas@lojamodelo.exemplo e compras@lojamodelo.exemplo. Troque as senhas e ligue a verificação em duas etapas.',a:'Marcar senhas trocadas'},
- {id:3,n:'atencao',t:'Seu domínio vence em 18 dias',d:'Sem renovar, o site e os e-mails param, e outra pessoa pode registrar o endereço.',a:'Marcar como renovado'},
- {id:4,n:'ok',t:'O site está no ar e com cadeado',d:'Última verificação há 4 minutos.'},{id:5,n:'ok',t:'O e-mail está protegido contra imitação',d:'Mensagens falsas em nome do seu domínio são recusadas.'}]};
- abrir('conferir');
+ X:pacoteInicial()};
+ abrir('painel');
 }
+// Situação fictícia da Loja Modelo no pacote de proteção
+function pacoteInicial(){const h=Date.now(),d=n=>h-n*DIA,m=(estado,n)=>({estado,quem:'Carlos (dono)',quando:d(n)}),a=(chave,nivel,titulo,detalhe,x)=>({chave,nivel,titulo,detalhe,...x});
+ return{semSite:false,contatos:{banco:'Gerente Paula, (27) 5550-0190',ti:'Marcos, (27) 5550-0127'},blindagem:{wpp2:m('feito',12),ig2:m('feito',12),wppap:m('feito',104),celular:m('feito',12),atual:m('feito',40),gperfil:m('feito',12),iglog:m('feito',12)},
+ pessoas:[{nome:'Carlos',eu:true,aulas:{boleto:d(9)}},{nome:'Ana',aulas:Object.fromEntries(Pacote.AULAS.map(x=>[x.id,d(8)]))},{nome:'Bruno',aulas:{boleto:d(7),pix:d(7)}}],ocorrencias:[],
+ vigia:[{id:'v1',dominio:'lojamodelo.exemplo',ultimo:h-4*6e4,achados:{site:[a('site','ok','O site está no ar','Respondeu normalmente na última verificação.'),a('cadeado','ok','O cadeado está funcionando','O certificado de segurança é aceito.')],
+  dominio:[a('vence','atencao','O domínio está perto de vencer',`Vence em ${new Date(h+18*DIA).toLocaleDateString('pt-BR')}. Renove antes, no mesmo lugar onde ele foi registrado.`)],
+  email:[a('imita','atencao','A proteção do e-mail está pela metade','O DMARC existe, mas só observa. Falta mandar recusar as mensagens falsas.')],
+  parecidos:[a('p','risco','Registraram lojamodelo-pagamentos.exemplo',`Foi criado em ${new Date(d(3)).toLocaleDateString('pt-BR')} e parece o seu endereço. Pode ser coincidência ou preparação de golpe. Avise a equipe e os clientes para conferirem o endereço.`,{parecido:'lojamodelo-pagamentos.exemplo'})]}}],
+ alertas:[{dominio:'lojamodelo.exemplo',titulo:'Registraram lojamodelo-pagamentos.exemplo',aberto:d(3)},{dominio:'lojamodelo.exemplo',titulo:'O domínio está perto de vencer',aberto:d(27)},{dominio:'lojamodelo.exemplo',titulo:'O site está fora do ar',aberto:d(31),fechado:d(31)+22*6e4}]}}
+const dadosX=()=>({...S.X,fornecedores:S.F.length,novos:S.I.filter(i=>i.estado==='novo').length,parados:S.I.filter(i=>i.estado==='dono').length,atrasados:0});
+const espera=ms=>new Promise(r=>setTimeout(r,ms)),caso=o=>S.X.ocorrencias.find(x=>x.id===o);
+const ACOES={blindar(i,estado){if(estado)S.X.blindagem[i]={estado,quem:'Carlos (dono)',quando:Date.now()};else delete S.X.blindagem[i]},async verificar(i){await espera(900);S.X.vigia.find(v=>v.id===i).ultimo=Date.now()},
+ vigiar(){throw new Error('Na demonstração, o Vigia usa um endereço de exemplo. Na sua empresa, ele consulta o seu site de verdade.')},desvigiar(i){S.X.vigia=S.X.vigia.filter(v=>v.id!==i)},semSite(v){S.X.semSite=v},
+ conheco(i,x){const v=S.X.vigia.find(z=>z.id===i);v.achados.parecidos=[{chave:'parecido',nivel:'ok',titulo:'Nenhum outro endereço parecido recente',detalhe:'Os que você reconheceu não geram mais aviso.'}];S.X.alertas.forEach(a=>{if(a.titulo.includes(x))a.fechado=Date.now()})},
+ treinar(i){S.X.pessoas[0].aulas[i]=Date.now()},ocorrer(tipo){const id='o'+S.prox++;S.X.ocorrencias.unshift({id,tipo,quem:'Carlos (dono)',inicio:Date.now(),fim:null,passos:[]});return id},
+ passo(o,i,f){const c=caso(o);c.passos=c.passos.filter(p=>p.i!==i);if(f)c.passos.push({i,quem:'Carlos (dono)',quando:Date.now()})},encerrar(o){caso(o).fim=Date.now()},contatos(c){S.X.contatos=c}};
 const forn=id=>S.F.find(f=>f.id===id),item=id=>S.I.find(i=>i.id===id);
 const nomeDe=i=>i.f?forn(i.f).nome:i.nome||'Cobrança sem cadastro';
 function avisar(t){clearTimeout(relogio);const a=$('#aviso');a.textContent=t;a.hidden=false;relogio=setTimeout(()=>a.hidden=true,3800)}
-const TELAS={conferir:['Conferir',telaConferir],aprovar:['Aprovar',telaAprovar],golpe:['É golpe?',telaGolpe],fornecedores:['Fornecedores',telaForn],vigia:['Vigia',telaVigia]};
-function menu(){const p=S.I.filter(i=>i.estado==='dono').length,v=S.V.filter(x=>x.n!=='ok').length;
- $('nav').innerHTML=Object.entries(TELAS).map(([k,[t]])=>{const n=k==='aprovar'?p:k==='vigia'?v:0;return`<button data-t="${k}" ${S.tela===k?'aria-current="page"':''}>${t}${n?`<span class="num">${n}</span>`:''}</button>`}).join('')}
+const K=Pacote.telasPacote({T:$('#tela'),D:$('#dlg'),e,dados:dadosX,dono:()=>true,ir:t=>abrir(t),avisar:t=>avisar(t),acao:async(n,...a)=>{const r=await ACOES[n](...a);menu();return r}});
+const TELAS={painel:['Painel',K.painel],conferir:['Conferir',telaConferir],aprovar:['Aprovar',telaAprovar],fornecedores:['Fornecedores',telaForn],blindagem:['Blindagem',K.blindagem],vigia:['Vigia',K.vigia],golpe:['É golpe?',telaGolpe],treino:['Treinamento',K.treino],socorro:['Fui invadido',K.socorro]};
+function menu(){const x=dadosX(),q=t=>t==='conferir'?S.I.filter(i=>i.estado==='novo').length:t==='aprovar'?x.parados:t==='vigia'?x.vigia.flatMap(v=>Object.values(v.achados).flat()).filter(a=>a.nivel==='risco').length:t==='socorro'?x.ocorrencias.filter(o=>!o.fim).length:0,num=n=>n?`<span class="num">${n}</span>`:'',g=Pacote.GRUPOS.map(([t,l])=>[t,l.filter(k=>TELAS[k])]),meu=g.find(([,l])=>l.includes(S.tela));
+ $('nav').innerHTML=g.map(([t,l])=>`<button data-t="${l[0]}" class="${l[0]==='socorro'?'sos':''}" ${l.includes(S.tela)?'aria-current="page"':''}>${t}${num(l.reduce((a,k)=>a+q(k),0))}</button>`).join('');
+ $('#sub').innerHTML=meu[1].length>1?meu[1].map(k=>`<button data-t="${k}" ${S.tela===k?'aria-current="page"':''}>${TELAS[k][0]}${num(q(k))}</button>`).join(''):''}
 function abrir(t){S.tela=t;$('#aviso').hidden=true;menu();TELAS[t][1]();scrollTo(0,0)}
-$('nav').onclick=x=>{const b=x.target.closest('[data-t]');if(b)abrir(b.dataset.t)};
+$('nav').onclick=$('#sub').onclick=x=>{const b=x.target.closest('[data-t]');if(b)abrir(b.dataset.t)};
 $('#reset').onclick=()=>{inicio();avisar('Demonstração recomeçada')};
 const lista=its=>`<ul class="itens">${its.map(i=>`<li class="${i.nivel}"><b>${e(i.titulo)}</b><span>${e(i.detalhe)}</span></li>`).join('')}</ul>`;
 const ESTADO={novo:'Falta conferir',conferido:'Conferido',dono:'Esperando o dono',liberado:'Liberado',bloqueado:'Bloqueado'};
@@ -320,9 +510,6 @@ function resGolpe(){const r=S.res;if(!r)return'<p style="color:var(--fraco)">O r
  const t={risco:['Tem cara de golpe','Não clique, não responda e não pague. Avise o dono da empresa.'],atencao:['Desconfie','Confirme por um contato que você já tinha, antes de fazer qualquer coisa.'],ok:['Nenhum sinal conhecido','Isso não garante que é verdadeira. Se pedir dinheiro ou dados, confirme por telefone.']}[r.nivel];
  return`<h2 class="t-${r.nivel}">${t[0]}</h2><p style="margin-top:6px">${t[1]}</p>${lista(r.sinais.map(s=>({...s,nivel:r.nivel})))}`}
 function telaForn(){$('#tela').innerHTML=`<div class="larga"><div class="soma"><div><h2>Fornecedores conhecidos</h2><p class="intro" style="margin-bottom:0">É com estes dados que cada cobrança é comparada.</p></div><button class="bt" id="add">Cadastrar fornecedor</button></div><table><thead><tr><th>Fornecedor</th><th>Banco de sempre</th><th>Chave Pix</th><th>Telefone</th><th>Valor de costume</th></tr></thead><tbody>${S.F.map(f=>`<tr><td><b>${e(f.nome)}</b><br>${e(f.cnpj)}</td><td data-r="Banco">${f.banco?e(nomeBanco(f.banco)):'Não informado'}</td><td data-r="Pix">${e(f.pix||'Não informada')}</td><td data-r="Telefone">${e(f.tel||'Não informado')}</td><td data-r="Costume">${f.max?`${brl(f.min||0)} a ${brl(f.max)}`:'Não informado'}</td></tr>`).join('')}</tbody></table></div>`;$('#add').onclick=()=>novoForn()}
-function telaVigia(){$('#tela').innerHTML=`<div class="larga"><h2>O que está exposto na sua empresa</h2><p class="intro">Acompanhamento do site, do domínio e dos e-mails de lojamodelo.exemplo.</p>${S.V.map(v=>`<div class="vig">${lista([{nivel:v.n,titulo:v.t,detalhe:v.d}])}${v.a&&v.n!=='ok'?`<button class="bt sec" data-v="${v.id}">${v.a}</button>`:''}</div>`).join('')}</div>`;
- const feito={1:['Clientes e equipe avisados','O endereço parecido continua em acompanhamento.'],2:['Senhas trocadas','Os 2 e-mails continuam em acompanhamento.'],3:['Domínio renovado','Avisamos de novo antes do próximo vencimento.']};
- $$('[data-v]').forEach(b=>b.onclick=()=>{const v=S.V.find(x=>x.id===+b.dataset.v);v.n='ok';[v.t,v.d]=feito[v.id];menu();telaVigia();avisar(v.t)})}
 const D=$('#dlg');const fechar=()=>D.close();
 function novaCobranca(){
  D.innerHTML=`<h2>Conferir outra cobrança</h2><form novalidate><div class="int opc"><label><input type="radio" name="tipo" value="boleto" checked>Boleto</label><label><input type="radio" name="tipo" value="pix">Pix</label></div>
