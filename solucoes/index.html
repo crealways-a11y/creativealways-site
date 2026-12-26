@@ -14,285 +14,230 @@
 <meta name="description" content="Todas as soluções da Creative Always em um só lugar: demonstrações, sites e painéis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: vitrine em uma coluna — cabeçalho da marca, atalhos por segmento, cartões de solução com os links de demonstração */
 :root{
-  --paper:#0F1013; --surface:#17181D; --sunk:#1F2027;
-  --ink:#F3F0EA; --muted:#B5B0A6; --faint:#857F74;
-  --line:rgba(243,240,234,.12); --line-strong:rgba(243,240,234,.22);
-  --gold:#E3A23F; --gold-soft:rgba(227,162,63,.14);
-  --wa:#4FC08D; color-scheme:dark;
-  --f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --bg:#0B0C0F; --surface:#15171C; --surface2:#1C1F26; --line:rgba(243,240,234,.12);
+  --ink:#F3F0EA; --muted:#9C9CA6; --gold:#E3A23F; --gold2:#B47A16;
+  --wa:#25D366;
+  --d:'Inter Tight',system-ui,sans-serif; --b:'Inter',system-ui,sans-serif; --m:'JetBrains Mono',monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0F1013; --surface:#17181D; --sunk:#1F2027;
-  --ink:#F3F0EA; --muted:#B5B0A6; --faint:#857F74;
-  --line:rgba(243,240,234,.12); --line-strong:rgba(243,240,234,.22);
-  --gold:#E3A23F; --gold-soft:rgba(227,162,63,.14);
-  --wa:#4FC08D; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#0F1013; --surface:#17181D; --sunk:#1F2027;
-  --ink:#F3F0EA; --muted:#B5B0A6; --faint:#857F74;
-  --line:rgba(243,240,234,.12); --line-strong:rgba(243,240,234,.22);
-  --gold:#E3A23F; --gold-soft:rgba(227,162,63,.14);
-  --wa:#4FC08D; color-scheme:dark;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--b);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.eyebrow{font-family:var(--m);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--d);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+em{font-style:normal;color:var(--gold)}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block;will-change:transform}
+
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,backdrop-filter .3s}
+header.top.scrolled{background:rgba(11,12,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:var(--d);font-weight:700;font-size:19px;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.links a{transition:color .2s}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#17120A;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .25s,box-shadow .25s;font-family:var(--b)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px -8px rgba(227,162,63,.6)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);box-shadow:none}
+.btn.sm{padding:10px 18px;font-size:14px}
+.nav-r{display:flex;align-items:center;gap:10px}
+.ico{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:border-color .25s,color .25s,transform .25s}
+.ico svg{width:20px;height:20px}
+.ico:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn svg{width:18px;height:18px}
+@media (max-width:440px){.lg{display:none}.nav-r{gap:8px}.ico{width:38px;height:38px}}
+
+/* SOLUÇÕES: Ciclo como guarda-chuva + grade */
+#cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+#cards .card{grid-column:span 2}
+#cards .card.half{grid-column:span 3}
+#cards .card h2{font-size:clamp(26px,2.5vw,32px)}
+.feat{grid-column:1/-1;position:relative;border-radius:26px;border:1px solid rgba(227,162,63,.38);background:radial-gradient(900px 420px at 88% -10%,rgba(227,162,63,.20),transparent 60%),linear-gradient(160deg,#1A1813,#121317 55%);overflow:hidden;margin-bottom:4px}
+.feat::after{content:"";position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;border:2px solid rgba(227,162,63,.16);pointer-events:none}
+.feat-head{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;width:100%;padding:clamp(26px,3.4vw,44px);position:relative;z-index:1}
+.feat-go{border:0;font-family:inherit;cursor:pointer}.feat-go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.feat .tag{font-family:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.feat-head h2{font-family:var(--d);font-weight:800;font-size:clamp(34px,4.6vw,64px);letter-spacing:-.035em;line-height:1;margin:14px 0 14px}
+.feat-head h2 em{font-style:normal;color:var(--gold)}
+.feat-head p{color:#C9C7C0;max-width:640px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{font-family:var(--m);font-size:11.5px;letter-spacing:.04em;padding:6px 11px;border-radius:99px;border:1px solid rgba(227,162,63,.32);color:#E9D9BC;background:rgba(227,162,63,.07)}
+.pills span b{color:var(--gold);font-weight:500;margin-right:5px}
+.feat-go{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;font-weight:600;font-size:15px;background:var(--gold);color:#17120A;border-radius:999px;padding:14px 18px 14px 22px;box-shadow:0 14px 40px -14px rgba(227,162,63,.7);transition:transform .25s}
+.feat-head:hover .feat-go{transform:translateY(-2px)}
+.feat-go i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#17120A;color:var(--gold);font-size:18px;line-height:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.feat.open .feat-go i{transform:rotate(45deg)}
+.feat-go .lc{display:none}.feat.open .feat-go .lo{display:none}.feat.open .feat-go .lc{display:inline}
+.feat-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.2,.7,.2,1);position:relative;z-index:1}
+.feat.open .feat-body{grid-template-rows:1fr}
+.feat-in{min-height:0;overflow:hidden}
+.feat-pad{padding:0 clamp(26px,3.4vw,44px) clamp(26px,3.4vw,44px);border-top:1px solid rgba(243,240,234,.10);padding-top:30px}
+.feat-pad>.eyebrow{margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:30px}
+.opt{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(11,12,15,.55)}
+.opt .n{font-family:var(--m);font-size:11px;color:var(--gold);letter-spacing:.1em}
+.opt h3,.cl h3{font-family:var(--d);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:8px 0 6px}
+.opt p,.cl p{color:#B9B7B0;font-size:15px;margin:0}
+.opt.hi{border-color:rgba(227,162,63,.55);background:linear-gradient(160deg,rgba(227,162,63,.13),rgba(11,12,15,.55))}
+.clin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cl{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surface);display:flex;flex-direction:column}
+.cl .tag{font-size:10.5px}
+.cl .dl2{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.cl .dl2 a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:14px;font-weight:500;border:1px solid transparent;transition:border-color .25s}
+.cl .dl2 a:hover{border-color:rgba(227,162,63,.6)}
+.cl .dl2 a span{color:var(--gold)}
+.feat-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:980px){
+  #cards{grid-template-columns:1fr 1fr}#cards .card,#cards .card.half{grid-column:span 1}#cards #antifria{grid-column:1/-1}
+  .feat-head{grid-template-columns:1fr;gap:22px}.feat-go{justify-self:start}
+  .opts,.clin{grid-template-columns:1fr}
 }
-*{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding-inline:16px;padding-block:32px 72px}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-
-header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:44px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg{width:28px;height:28px;color:var(--ink)}
-.brand span{font-family:var(--f-display);font-weight:700;font-size:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line-strong);background:var(--surface)}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#0F1013}
-.btn:hover{border-color:var(--ink)}
-.btn.wa:hover{filter:brightness(1.05)}
-
-.hero{margin-bottom:28px;max-width:720px}
-.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.5vw,48px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
-.lead{color:var(--muted);font-size:17px;margin:0;max-width:60ch}
-
-nav.segs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 36px}
-nav.segs a{font-size:13.5px;text-decoration:none;padding:7px 12px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted)}
-nav.segs a:hover{color:var(--ink);border-color:var(--ink)}
-
-section.group{margin-bottom:44px;scroll-margin-top:20px}
-.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
-h2{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0}
-.group-head p{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
-
-.ciclo{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
-.ciclo span{font-family:var(--f-mono);font-size:11px;padding:4px 9px;border-radius:99px;background:var(--gold-soft);color:var(--gold)}
-
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.card .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
-.card h3{font-family:var(--f-display);font-weight:700;font-size:19px;margin:0;letter-spacing:-.01em}
-.card h3 small{display:block;font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0;margin-top:2px}
-.card p{margin:0;color:var(--muted);font-size:14px}
-.links{display:flex;flex-direction:column;gap:6px;margin-top:auto}
-.links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:var(--sunk);text-decoration:none;font-size:14px;font-weight:500;border:1px solid transparent}
-.links a:hover{border-color:var(--line-strong)}
-.links a .arrow{color:var(--faint)}
-.links .talk{background:transparent;border:1px dashed var(--line-strong)}
-
-.anchor{display:block;position:relative;top:-20px;visibility:hidden;height:0}
-.card{scroll-margin-top:20px}
-.card:target{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:600px){.grid.two{grid-template-columns:1fr}}
-section.feat{border:1px solid rgba(227,162,63,.38);border-radius:18px;padding:24px;background:radial-gradient(700px 320px at 90% -10%,rgba(227,162,63,.16),transparent 60%),#15140F}
-section.feat h2{font-size:28px}
-h3.sub{font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:26px 0 12px}
-.opt{border:1px solid var(--line);border-radius:12px;padding:18px;background:rgba(15,16,19,.6)}
-.opt .n{font-family:var(--f-mono);font-size:11px;color:var(--gold)}
-.opt h4{font-family:var(--f-display);font-weight:700;font-size:19px;margin:6px 0 4px}
-.opt p{margin:0;color:var(--muted);font-size:14px}
-.opt.hi{border-color:rgba(227,162,63,.55);background:linear-gradient(160deg,rgba(227,162,63,.12),rgba(15,16,19,.6))}
-.more-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-@media (max-width:600px){section.feat{padding:18px 14px}}
-footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px}
-footer .note{font-size:12.5px;color:var(--faint);max-width:60ch}
+@media (max-width:640px){
+  #cards{grid-template-columns:1fr}
+  .feat-head h2{font-size:clamp(32px,10vw,44px)}
+}
+/* SOLUÇÕES */
+section.pad{padding:clamp(80px,12vw,160px) 0}
+.sec-h{max-width:820px;margin-bottom:56px}
+.sec-h h2{font-size:clamp(38px,5.6vw,80px);margin:16px 0 18px}
+.sec-h p{color:#C9C7C0;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;display:flex;flex-direction:column;min-height:250px;padding:26px;border-radius:22px;background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(227,162,63,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(227,162,63,.5)}
+.card:hover::before{opacity:1}
+.card .tag{font-family:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card h2{font-size:34px;margin:14px 0 10px;position:relative}
+.card p{color:#B9B7B0;font-size:15.5px;position:relative}
+.card .go{margin-top:auto;padding-top:22px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center;position:relative}
+.card .go i{transition:transform .3s;font-style:normal}
+.card:hover .go i{transform:translateX(5px)}
+footer{border-top:1px solid var(--line);padding:34px 0 84px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+/* só desta página */
+header.top{background:rgba(11,12,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+main{padding:96px 0 clamp(60px,8vw,110px)}
+.sec-h{max-width:none;margin-bottom:26px}
+.sec-h p{max-width:900px}
+.sec-h h1{font-size:clamp(34px,4vw,52px);margin:10px 0 12px}
+@media (min-width:981px){.feat-head{padding-block:30px}}
+.card h2,.feat h2{font-family:var(--d)}
+.card,.feat{scroll-margin-top:92px}.clin,.cl{scroll-margin-top:146px}
+.feat-body{visibility:hidden;transition:grid-template-rows .65s cubic-bezier(.2,.7,.2,1),visibility 0s .65s}
+.feat.open .feat-body{visibility:visible;transition:grid-template-rows .65s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.card:target{border-color:var(--gold)}
+.card.dois .go a::after{content:""}
+.card.dois .go{justify-content:space-between;flex-wrap:wrap}
+.card.dois .go a{display:flex;gap:8px;position:relative;z-index:1}
+.card.dois .go a.pr{position:static}
+.card.dois .go a.pr::after{position:absolute;inset:-400px;z-index:0}
+.card.dois .go a.sg{color:var(--gold)}
+.fim{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:clamp(36px,4vw,56px)}
+.fim p{font-family:var(--d);font-weight:700;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15}
+.fim .cta-row{justify-content:flex-start}
+.note{display:block;margin-top:8px;font-size:13px;max-width:62ch}
+footer{padding-bottom:40px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:980px){.links{display:none}}
+@media (max-width:640px){body{font-size:16px}.card{min-height:210px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-
+<noscript><style>.feat-body{grid-template-rows:1fr;visibility:visible}.feat-go{display:none}</style></noscript>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="https://creativealways.com.br" target="_blank" rel="noopener">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-dasharray="322.46 67.09"/><circle cx="153.1" cy="68.1" r="12" fill="var(--gold)"/></svg>
-      <span>Creative Always</span>
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Creative Always">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-dasharray="322.46 67.09"/><circle cx="153.1" cy="68.1" r="12" fill="#E3A23F"/></svg>
+      Creative Always
     </a>
-    <a class="btn wa" href="https://wa.me/5527988140076?text=Ol%C3%A1%20Rubens!%20Vi%20as%20solu%C3%A7%C3%B5es%20da%20Creative%20Always%20e%20quero%20conversar." target="_blank" rel="noopener">Falar com o Rubens no WhatsApp</a>
-  </header>
-
-  <div class="hero">
-    <div class="eyebrow">Presença digital e IA para empresas</div>
-    <h1>Todas as nossas soluções, prontas para você ver funcionando</h1>
-    <p class="lead">Sites e Google, agentes de IA, CRM e sistemas para a sua empresa crescer. Tudo começa no Ciclo de Excelência Digital. Abra a demonstração e veja na prática: todas as soluções podem ser adaptadas ao seu negócio.</p>
+    <nav class="links" aria-label="Principal">
+      <a href="/solucoes/" aria-current="page" style="color:var(--ink)">Soluções</a>
+      <a href="/colaboria/">ColaborIA</a>
+      <a href="/consultoria-ia/">Consultoria em IA</a>
+      <a href="/ciclo-de-excelencia/">Ciclo de Excelência</a>
+    </nav>
+    <div class="nav-r"><a class="ico" href="https://www.instagram.com/creativealways_" target="_blank" rel="noopener" aria-label="Instagram da Creative Always"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a><a class="btn sm" href="/diagnostico/?interesse=solucoes"><span>Diagnóstico<span class="lg"> gratuito</span></span></a></div>
   </div>
+</header>
 
-  <nav class="segs" aria-label="Soluções">
-    <a href="#ciclo">Ciclo de Excelência</a>
-    <a href="#colaboria">ColaborIA</a>
-    <a href="#consultoria">Consultoria em IA</a>
-    <a href="#antifria">antifrIA</a>
-    <a href="#vivant-ia">Vivant IA</a>
-    <a href="#vivant-pass">Vivant Pass</a>
-    <a href="#recuperia">RecuperIA</a>
-    <a href="#geopulse">GeoPulse</a>
-    <a href="#seguroflow">SeguroFlow</a>
-    <a href="#provador">Provador Virtual 360</a>
-  </nav>
-
-  <section class="group feat" id="ciclo">
-    <span id="saude" class="anchor"></span>
-    <div class="group-head">
-      <div>
-        <div class="eyebrow" style="margin-bottom:6px">Carro-chefe · para qualquer empresa</div>
-        <h2>Ciclo de Excelência Digital</h2>
+<main>
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eyebrow">Soluções</div>
+      <h1>Soluções de IA <em>prontas para o seu segmento.</em></h1>
+      <p>Do site e do Google aos agentes de IA, CRM e sistemas sob medida. Tudo começa no Ciclo de Excelência Digital, e cada solução nasceu para um tipo de negócio. Abra a demonstração e veja funcionando.</p>
+    </div>
+    <div class="grid" id="cards">
+      <div class="feat" id="ciclo">
+        <div class="feat-head" id="featHead">
+          <div>
+            <div class="tag">Carro-chefe · para qualquer empresa</div>
+            <h2>Ciclo de Excelência <em>Digital</em></h2>
+            <p>Seja encontrado no Google, atenda na hora com IA e vire indicação. Cinco engrenagens trabalhando juntas, montadas para o seu negócio.</p>
+            <span class="pills"><span><b>01</b>Atração</span><span><b>02</b>Atendimento</span><span><b>03</b>Gestão</span><span><b>04</b>Reputação</span><span><b>05</b>Autoridade em IA</span></span>
+          </div>
+          <button class="feat-go" id="featBtn" type="button" aria-expanded="false" aria-controls="featBody"><span class="lo">Ver as opções</span><span class="lc">Fechar</span><i aria-hidden="true">+</i></button>
+        </div>
+        <div class="feat-body" id="featBody" role="region" aria-label="Opções do Ciclo de Excelência Digital"><div class="feat-in"><div class="feat-pad">
+          <div class="eyebrow">Como você pode entrar</div>
+          <div class="opts">
+            <div class="opt"><span class="n">01</span><h3>Start</h3><p>Google Meu Negócio otimizado, avaliação e indicação. O primeiro passo para ser encontrado.</p></div>
+            <div class="opt"><span class="n">02</span><h3>Presença Digital</h3><p>Site, Google e reputação. Quem procura encontra, confia e chama.</p></div>
+            <div class="opt hi"><span class="n">03</span><h3>Ciclo completo</h3><p>As cinco engrenagens, com a IA que atende e agenda no WhatsApp 24 horas.</p></div>
+          </div>
+          <div class="eyebrow">Versões prontas para clínicas · com demonstração</div>
+          <div class="clin" id="saude">
+          <div class="cl" id="sorria"><div class="tag">Odontologia</div><h3>SorrIA</h3><p>Atende no WhatsApp, agenda consultas e traz o paciente de volta.</p><div class="dl2"><a href="https://sorriso-vivo.creativealways.workers.dev" target="_blank" rel="noopener">Site da clínica (demonstração) <span>↗</span></a><a href="https://sorria-backend-production.up.railway.app/demo" target="_blank" rel="noopener">Conversar com a SorrIA <span>↗</span></a><a href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20ver%20o%20painel%20da%20SorrIA%20em%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver o painel (demonstração guiada) <span>↗</span></a></div></div>
+          <div class="cl" id="fisia"><div class="tag">Fisioterapia</div><h3>FísIA</h3><p>Responde na hora, marca as sessões e acompanha cada paciente.</p><div class="dl2"><a href="https://movimento-vivo.creativealways.workers.dev" target="_blank" rel="noopener">Site da clínica (demonstração) <span>↗</span></a><a href="https://sorria-backend-production.up.railway.app/demo/movimento-vivo" target="_blank" rel="noopener">Conversar com a FísIA <span>↗</span></a><a href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20ver%20o%20painel%20da%20F%C3%ADsIA%20em%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver o painel (demonstração guiada) <span>↗</span></a></div></div>
+          <div class="cl" id="media"><div class="tag">Clínicas médicas</div><h3>MediA</h3><p>Triagem, convênio ou particular e agenda confirmada, sem fila no telefone.</p><div class="dl2"><a href="https://saude-integrada.creativealways.workers.dev" target="_blank" rel="noopener">Site da clínica (demonstração) <span>↗</span></a><a href="https://sorria-backend-production.up.railway.app/demo/saude-integrada" target="_blank" rel="noopener">Conversar com a MediA <span>↗</span></a><a href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20ver%20o%20painel%20da%20MediA%20em%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver o painel (demonstração guiada) <span>↗</span></a></div></div>
+          </div>
+          <div class="feat-cta"><a class="btn" href="/ciclo-de-excelencia/">Conhecer o Ciclo →</a><a class="btn ghost" href="/diagnostico/?interesse=ciclo">Quero meu diagnóstico gratuito</a></div>
+        </div></div></div>
       </div>
-      <p>Seja encontrado no Google, atenda na hora com IA e vire indicação. Cinco engrenagens trabalhando juntas, montadas para o seu negócio.</p>
+      <a class="card" id="colaboria" href="/colaboria/"><div class="tag">Time de IA · toda empresa</div><h2>ColaborIA</h2><p>Colaboradores de IA no seu time: atendimento, vendas, marketing e operação rodando com agentes, por etapas.</p><div class="go">Conhecer a ColaborIA <i>→</i></div></a>
+      <a class="card" id="consultoria" href="/consultoria-ia/"><div class="tag">Estratégia · toda empresa</div><h2>Consultoria em IA</h2><p>A gente aponta onde a IA devolve tempo e dinheiro no seu processo e implanta junto com você.</p><div class="go">Ver a consultoria <i>→</i></div></a>
+      <a class="card" id="antifria" href="/antifria/"><div class="tag">Segurança · toda empresa</div><h2>antifrIA</h2><p>Segurança digital completa para a pequena empresa: contas, computadores, site, equipe, pagamentos e socorro em caso de invasão.</p><div class="go">Conhecer o pacote <i>→</i></div></a>
+      <a class="card" id="vivant-ia" href="https://rubensloss.github.io/vivant-ia/" target="_blank" rel="noopener"><div class="tag">Agências de viagem</div><h2>Vivant IA</h2><p>Propostas de viagem bonitas e rápidas, no lugar do PDF.</p><div class="go">Ver demonstração <i>→</i></div></a>
+      <a class="card" id="vivant-pass" href="https://rubensloss.github.io/vivant-pass/" target="_blank" rel="noopener"><div class="tag">Receptivos e passeios</div><h2>Vivant Pass</h2><p>Vagas em tempo real, Pix na hora e voucher com QR Code.</p><div class="go">Ver demonstração <i>→</i></div></a>
+      <a class="card" id="recuperia" href="https://rubensloss.github.io/recuperia-enterprise/" target="_blank" rel="noopener"><div class="tag">Jurídico e cobrança</div><h2>RecuperIA</h2><p>Organiza e conduz a cobrança de forma estruturada e dentro da lei.</p><div class="go">Ver demonstração <i>→</i></div></a>
+      <a class="card" id="geopulse" href="https://rubensloss.github.io/geopulse-engine/" target="_blank" rel="noopener"><div class="tag">Google e ChatGPT</div><h2>GeoPulse</h2><p>Acompanha como a sua marca aparece nas buscas e nas respostas das IAs.</p><div class="go">Ver demonstração <i>→</i></div></a>
+      <div class="card dois" id="seguroflow"><div class="tag">Corretoras de seguros</div><h2>SeguroFlow</h2><p>Renovações, cobrança e pedidos num só painel, com alerta antes do atraso.</p><div class="go"><a class="pr" href="https://rubensloss.github.io/seguroflow-crm/" target="_blank" rel="noopener">Ver demonstração <i>→</i></a><a class="sg" href="https://rubensloss.github.io/seguroflow-crm/app.html" target="_blank" rel="noopener">Testar o sistema ↗</a></div></div>
+      <a class="card" id="provador" href="/provador/"><div class="tag">Lojas de moda</div><h2>Provador Virtual 360</h2><p>A cliente vê a roupa num corpo parecido com o dela, girando em 360°, e chama a loja com a peça e o tamanho.</p><div class="go">Experimentar o provador <i>→</i></div></a>
     </div>
-    <div class="ciclo" aria-label="Engrenagens do ciclo"><span>01 · Atração: Google e site</span><span>02 · Atendimento 24h com IA</span><span>03 · Gestão dos contatos</span><span>04 · Reputação e indicação</span><span>05 · Autoridade em IA</span></div>
+    <div class="fim">
+      <p>Não sabe por onde começar?</p>
+      <div class="cta-row"><a class="btn" href="/diagnostico/?interesse=solucoes">Quero meu diagnóstico gratuito</a><a class="btn ghost" href="https://wa.me/5527988140076?text=Ol%C3%A1%20Rubens!%20Vi%20as%20solu%C3%A7%C3%B5es%20da%20Creative%20Always%20e%20quero%20conversar." target="_blank" rel="noopener">Falar com o Rubens no WhatsApp</a></div>
+    </div>
+  </div>
+</main>
 
-    <h3 class="sub">Como você pode entrar</h3>
-    <div class="grid">
-      <div class="opt"><span class="n">01</span><h4>Start</h4><p>Google Meu Negócio otimizado, avaliação e indicação. O primeiro passo para ser encontrado.</p></div>
-      <div class="opt"><span class="n">02</span><h4>Presença Digital</h4><p>Site, Google e reputação. Quem procura encontra, confia e chama.</p></div>
-      <div class="opt hi"><span class="n">03</span><h4>Ciclo completo</h4><p>As cinco engrenagens, com a IA que atende e agenda no WhatsApp 24 horas.</p></div>
-    </div>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">Creative Always</strong> · Soluções de IA para PMEs · 2026<br>Vila Velha - ES<span class="note">As demonstrações usam empresas e dados fictícios, criados só para mostrar como cada solução funciona.</span></div>
+    <div><a href="/solucoes/">Soluções</a> · <a href="/privacidade/">Privacidade</a> · <a href="https://www.instagram.com/creativealways_" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/5527988140076" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</footer>
 
-    <h3 class="sub">Versões prontas para clínicas · com demonstração</h3>
-    <div class="grid">
-      <article class="card" id="sorria">
-        <div class="tag">Odontologia</div>
-        <h3>SorrIA<small>Ciclo completo para clínicas odontológicas</small></h3>
-        <p>Demonstração completa com a clínica fictícia Sorriso Vivo.</p>
-        <div class="links">
-          <a href="https://sorriso-vivo.creativealways.workers.dev" target="_blank" rel="noopener">Site da clínica <span class="arrow">↗</span></a>
-          <a href="https://sorria-backend-production.up.railway.app/demo" target="_blank" rel="noopener">Conversar com a SorrIA <span class="arrow">↗</span></a>
-          <a href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20ver%20o%20painel%20da%20SorrIA%20em%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver o painel (demonstração guiada) <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="fisia">
-        <div class="tag">Fisioterapia</div>
-        <h3>FísIA<small>Ciclo completo para fisioterapia</small></h3>
-        <p>Demonstração completa com a clínica fictícia Movimento Vivo.</p>
-        <div class="links">
-          <a href="https://movimento-vivo.creativealways.workers.dev" target="_blank" rel="noopener">Site da clínica <span class="arrow">↗</span></a>
-          <a href="https://sorria-backend-production.up.railway.app/demo/movimento-vivo" target="_blank" rel="noopener">Conversar com a FísIA <span class="arrow">↗</span></a>
-          <a href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20ver%20o%20painel%20da%20F%C3%ADsIA%20em%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver o painel (demonstração guiada) <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="media">
-        <div class="tag">Clínicas médicas</div>
-        <h3>MediA<small>Ciclo completo para clínicas médicas</small></h3>
-        <p>Demonstração completa com a clínica fictícia Saúde Integrada.</p>
-        <div class="links">
-          <a href="https://saude-integrada.creativealways.workers.dev" target="_blank" rel="noopener">Site da clínica <span class="arrow">↗</span></a>
-          <a href="https://sorria-backend-production.up.railway.app/demo/saude-integrada" target="_blank" rel="noopener">Conversar com a MediA <span class="arrow">↗</span></a>
-          <a href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20ver%20o%20painel%20da%20MediA%20em%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver o painel (demonstração guiada) <span class="arrow">↗</span></a>
-        </div>
-      </article>
-    </div>
-    <div class="more-row"><a class="btn" href="/ciclo-de-excelencia/">Conhecer o Ciclo de Excelência →</a><a class="btn" href="https://wa.me/5527988140076?text=Ol%C3%A1%20Rubens!%20Quero%20saber%20qual%20entrada%20do%20Ciclo%20de%20Excel%C3%AAncia%20faz%20sentido%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Qual entrada faz sentido para mim? ↗</a></div>
-  </section>
-
-  <section class="group" id="empresas">
-    <div class="group-head">
-      <h2>IA para a sua empresa</h2>
-      <p>Para negócios de qualquer segmento que querem usar IA no dia a dia.</p>
-    </div>
-    <div class="grid">
-      <article class="card" id="colaboria">
-        <div class="tag">Time de IA · toda empresa</div>
-        <h3>ColaborIA<small>Colaboradores de IA para a sua equipe</small></h3>
-        <p>Assistentes de IA para tarefas repetitivas como atendimento, cobrança, relatórios e anúncios, com a aprovação da sua equipe nas ações importantes.</p>
-        <div class="links">
-          <a href="/colaboria/">Conhecer a ColaborIA <span class="arrow">→</span></a>
-          <a class="talk" href="https://wa.me/5527988140076?text=Ol%C3%A1%20Rubens!%20Quero%20conhecer%20a%20ColaborIA." target="_blank" rel="noopener">Pedir uma demonstração <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="consultoria">
-        <div class="tag">Estratégia · toda empresa</div>
-        <h3>Consultoria em IA<small>Diagnóstico e implantação</small></h3>
-        <p>Mapeamos onde a IA economiza tempo e dinheiro na sua operação e implantamos junto com a sua equipe.</p>
-        <div class="links">
-          <a href="/consultoria-ia/">Conhecer a Consultoria <span class="arrow">→</span></a>
-          <a class="talk" href="https://wa.me/5527988140076?text=Ol%C3%A1%20Rubens!%20Quero%20saber%20mais%20sobre%20a%20Consultoria%20em%20IA." target="_blank" rel="noopener">Agendar uma conversa <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="antifria">
-        <div class="tag">Segurança · toda empresa</div>
-        <h3>antifrIA<small>Segurança digital para a pequena empresa</small></h3>
-        <p>Segurança digital completa: contas e computadores protegidos, site vigiado, equipe treinada com golpe simulado, pagamentos conferidos, regra para o uso de inteligência artificial e socorro se a empresa for invadida. Tudo em um painel com nota de 0 a 100.</p>
-        <div class="links">
-          <a href="/antifria/">Conhecer o pacote <span class="arrow">→</span></a>
-          <a class="talk" href="https://wa.me/5527988140076?text=Ol%C3%A1!%20Quero%20conhecer%20a%20antifrIA%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Quero na minha empresa <span class="arrow">↗</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="group" id="segmentos">
-    <span id="turismo" class="anchor"></span><span id="juridico" class="anchor"></span><span id="busca" class="anchor"></span><span id="seguros" class="anchor"></span>
-    <div class="group-head">
-      <h2>Soluções por segmento</h2>
-      <p>Cada uma nasceu para um tipo de negócio. Abra a demonstração e veja funcionando.</p>
-    </div>
-    <div class="grid">
-      <article class="card" id="vivant-ia">
-        <div class="tag">Agências de viagem</div>
-        <h3>Vivant IA<small>Roteiros vivos e painel da agência</small></h3>
-        <p>Em vez do PDF, o cliente recebe um roteiro interativo com fotos, escolha de hotel e aprovação com Pix. A agência acompanha prazos, parcelas e quem sumiu depois do orçamento.</p>
-        <div class="links">
-          <a href="https://rubensloss.github.io/vivant-ia/" target="_blank" rel="noopener">Ver a demonstração <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="vivant-pass">
-        <div class="tag">Receptivos e passeios</div>
-        <h3>Vivant Pass<small>Passeios, receptivos e expedições</small></h3>
-        <p>O cliente monta o passeio pelo celular, paga com Pix e recebe o voucher com QR Code no WhatsApp. A empresa organiza frota, guias e saídas em um só painel.</p>
-        <div class="links">
-          <a href="https://rubensloss.github.io/vivant-pass/" target="_blank" rel="noopener">Ver a demonstração <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="recuperia">
-        <div class="tag">Jurídico e cobrança</div>
-        <h3>RecuperIA<small>Localização de bens e recuperação de crédito</small></h3>
-        <p>Cruza registros públicos para localizar patrimônio, mapeia a blindagem entre empresas e sócios e prepara as peças para o juiz autorizar os bloqueios.</p>
-        <div class="links">
-          <a href="https://rubensloss.github.io/recuperia-enterprise/" target="_blank" rel="noopener">Conhecer o RecuperIA <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="geopulse">
-        <div class="tag">Google e ChatGPT</div>
-        <h3>GeoPulse<small>Presença nas respostas das IAs</small></h3>
-        <p>Mostra se a sua empresa aparece quando alguém pergunta ao ChatGPT, ao Gemini ou ao Google, e o que fazer para aparecer.</p>
-        <div class="links">
-          <a href="https://rubensloss.github.io/geopulse-engine/" target="_blank" rel="noopener">Conhecer o GeoPulse <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="seguroflow">
-        <div class="tag">Corretoras de seguros</div>
-        <h3>SeguroFlow<small>Gestão e automação para corretoras</small></h3>
-        <p>Renovações avisadas com antecedência, cobrança com lembretes no WhatsApp, atendimento de sinistro organizado e painel com tudo num lugar só.</p>
-        <div class="links">
-          <a href="https://rubensloss.github.io/seguroflow-crm/" target="_blank" rel="noopener">Conhecer o SeguroFlow <span class="arrow">↗</span></a>
-          <a href="https://rubensloss.github.io/seguroflow-crm/app.html" target="_blank" rel="noopener">Testar o sistema <span class="arrow">↗</span></a>
-        </div>
-      </article>
-      <article class="card" id="provador">
-        <div class="tag">Lojas de moda</div>
-        <h3>Provador Virtual 360<small>A cliente prova antes de comprar</small></h3>
-        <p>A cliente informa altura e manequim, vê a roupa num corpo parecido com o dela girando em 360° e chama a loja no WhatsApp com a peça e o tamanho.</p>
-        <div class="links">
-          <a href="/provador/">Experimentar o provador <span class="arrow">→</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <footer>
-    <div>
-      <strong>Creative Always</strong> · Rubens Loss · (27) 98814-0076<br>
-      <span class="note">As demonstrações usam empresas e dados fictícios, criados só para mostrar como cada solução funciona.</span>
-    </div>
-    <a class="btn wa" href="https://wa.me/5527988140076?text=Ol%C3%A1%20Rubens!%20Vi%20as%20solu%C3%A7%C3%B5es%20da%20Creative%20Always%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
-  </footer>
-</div>
-
+<script>
+(function(){
+  var f=document.getElementById('ciclo'),b=document.getElementById('featBtn'),h=document.getElementById('featHead');
+  function abre(v){f.classList.toggle('open',v);b.setAttribute('aria-expanded',v?'true':'false')}
+  h.addEventListener('click',function(e){if(!e.target.closest('a'))abre(!f.classList.contains('open'))});
+  // links antigos (/solucoes/#saude, #sorria...) abrem as opções do Ciclo e param nas clínicas
+  function ancora(){var id=location.hash.slice(1);if(['saude','sorria','fisia','media'].indexOf(id)<0)return;abre(true);setTimeout(function(){document.getElementById(id).scrollIntoView({block:'start'})},700)}
+  addEventListener('hashchange',ancora);ancora();
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+})();
+</script>
 </body>
 </html>
